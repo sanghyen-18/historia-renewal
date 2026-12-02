@@ -1680,3 +1680,6 @@ body[data-screen^="D-"] .tabs button.on{border-color:var(--ink)!important}
 .pzl,.pzl:first-child,.pzl:last-child,.pzl+.pzl{border-color:#dcdad3!important}
 .pzl:not(:first-child):not(:last-child){border-left-color:#dcdad3!important}
 .pzl+.pzl::before{background:#dcdad3!important}
+
+/* 로그인 링크: 메인색 */
+.lg2-links a{color:var(--accent)!important}
