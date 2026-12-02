@@ -1658,3 +1658,6 @@ body[data-screen^="D-"] .tabs button.on{background:var(--ink)!important;border-c
 .dli::before{right:20px!important;width:12px!important;height:12px!important;margin-top:-6px!important;z-index:2}
 .dli:not(:last-child)::after{top:calc(50% - 1.5px)!important;height:calc(100% + 17px)!important;right:-14px!important;width:40px!important;
   border:3px solid #a9adb3!important;border-left:0!important;border-radius:0 16px 16px 0!important;box-shadow:none!important;z-index:3}
+
+/* 헤더 진행률: 흰 상자 없이 배경과 같게 */
+.hd .prog{background:none!important;box-shadow:none!important;border:0!important;outline:0!important;padding:0 6px 0 0!important}
