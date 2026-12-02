@@ -1683,3 +1683,42 @@ body[data-screen^="D-"] .tabs button.on{border-color:var(--ink)!important}
 
 /* 로그인 링크: 메인색 */
 .lg2-links a{color:var(--accent)!important}
+
+/* 진행률 시계 v2: 용두·베젤·숫자·시침·초침으로 시계답게 */
+.lm-clk2{width:104px;height:104px;overflow:visible}
+.lm-clk2 .crown rect{fill:var(--ink)}
+.lm-clk2 .bezel{fill:var(--ink)}
+.lm-clk2 .face{fill:#fbfaf6;stroke:none}
+.lm-clk2 .tk line{stroke-linecap:round}
+.lm-clk2 .tk .mn{stroke:#b9b6ac;stroke-width:.7}
+.lm-clk2 .tk .hr{stroke:var(--ink);stroke-width:1.8}
+.lm-clk2 .num text{font-size:8.5px;font-weight:700;fill:var(--ink);text-anchor:middle;font-family:inherit;letter-spacing:-.02em}
+.lm-clk2 .trk{fill:#ecebe5;stroke:none}
+.lm-clk2 .arc{fill:none;stroke:var(--brand);stroke-width:26;stroke-dasharray:var(--c);stroke-dashoffset:var(--o);animation:clkArc 1.2s var(--soft-ease) both}
+.lm-clk2 .rim{fill:none;stroke:rgba(22,25,31,.12);stroke-width:.6}
+.lm-clk2 .hand{transform-origin:50px 50px;transform:rotate(var(--a));animation:clkHand 1.2s var(--soft-ease) both}
+.lm-clk2 .hand path{fill:#fff;stroke:var(--ink);stroke-width:.9;stroke-linejoin:round}
+.lm-clk2 .sec{transform-origin:50px 50px;animation:clkSec 60s steps(60) infinite}
+.lm-clk2 .sec line{stroke:var(--accent);stroke-width:.9;stroke-linecap:round}
+.lm-clk2 .pin{fill:var(--ink);stroke:none}
+.lm-clk2 .pin2{fill:var(--accent)}
+@keyframes clkSec{to{transform:rotate(360deg)}}
+.lm-prog{gap:16px}
+
+/* 오늘 LIVE 배지 */
+.lm-wk .now em{display:inline-flex;align-items:center;gap:6px;color:var(--bad);font-style:normal}
+.lm-wk .now em .live{font-style:normal;background:#e5484d;color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.06em;line-height:1;padding:3px 6px 3px;border-radius:3px}
+
+/* 진행률 시계: 중심~테두리까지 채움 */
+.lm-clk2 .trk{fill:#e6e4dc}
+.lm-clk2 .arc{stroke-width:44}
+.lm-clk2 .onfill .tk .mn{stroke:rgba(255,255,255,.55)}
+.lm-clk2 .onfill .tk .hr{stroke:#fff}
+.lm-clk2 .onfill .num text{fill:#fff}
+
+/* 진행률 시계: 눈금 제거 */
+.lm-clk2 .tk{display:none}
+.lm-clk2 .num{display:none}
+.lm-clk2 .face{fill:#e6e4dc!important;stroke:none!important}
+.lm-clk2 .arc{stroke-width:44.8}
+.lm-clk2 .rim{display:none}
