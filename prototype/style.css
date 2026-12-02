@@ -1722,3 +1722,13 @@ body[data-screen^="D-"] .tabs button.on{border-color:var(--ink)!important}
 .lm-clk2 .face{fill:#e6e4dc!important;stroke:none!important}
 .lm-clk2 .arc{stroke-width:44.8}
 .lm-clk2 .rim{display:none}
+
+/* 진행률 모래시계 */
+.lm-hg{width:84px;height:104px;flex:none}
+.lm-hg .gl{fill:#fbfaf6}
+.lm-hg .gl2{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.lm-hg .sd{fill:var(--brand)}
+.lm-hg .st{stroke:var(--brand);stroke-width:1.4;stroke-dasharray:2 1.6;animation:hgSt .6s linear infinite}
+.lm-hg .post{fill:var(--ink)}
+.lm-hg .cap{fill:var(--ink)}
+@keyframes hgSt{to{stroke-dashoffset:-3.6}}
