@@ -75,6 +75,13 @@ const ICONS = {
   peace: '<path d="M9 13V5.5a1.2 1.2 0 0 1 2.4 0V12M11.4 12l1.8-6.5a1.2 1.2 0 0 1 2.3.6L13.8 13M9 13c-1-.6-2.5-.3-2.5 1.2 0 3.6 2.4 6.3 5.5 6.3 3 0 5-2.3 5-5.3v-2.4"/>',
   cheer: '<circle cx="12" cy="6" r="2.2"/><path d="M5 4.5l4 6h6l4-6M9 10.5v4l-1.5 6M15 10.5v4l1.5 6"/>',
   salute: '<circle cx="11" cy="6.5" r="2.3"/><path d="M8 20.5v-6.5a3 3 0 0 1 6 0v6.5M14 12l3.5-5.5-2.5-1"/>',
+  send: '<path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/>',
+  bookmark: '<path d="M6.5 3.5h11v17L12 16l-5.5 4.5z"/>',
+  more: '<circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/>',
+  plussq: '<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/>',
+  hash: '<path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h15M3.5 15h15"/>',
+  chevr: '<path d="M10 6l6 6-6 6"/>',
+  chevl: '<path d="M14 6l-6 6 6 6"/>',
 };
 const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
 const say = (k, who, t) => `<div class="say2">${bud(k)}<div class="bb"><small>${who}</small>${t}</div></div>`;
@@ -971,7 +978,7 @@ S['D-01'] = {
     <p class="more">백제군은 네 번 싸워 모두 이겼지만, 반굴과 화랑 관창의 희생으로 사기가 오른 신라군에게 끝내 패했어요. 계백은 이 싸움에서 전사했고, 같은 해 사비성이 함락되어 백제가 멸망했어요.</p>
     <div class="think"><small>${ic('bulb')}이렇게 생각해 보세요</small>계백이 적은 군사로 끝까지 싸운 까닭은 무엇이었을까요?</div>
     <div class="kws">${['#계백', '#김유신', '#사비성 함락', '#나당 연합군'].map((k) => `<span>${k}</span>`).join('')}</div>
-    <div class="dacts"><a class="btn sm" href="#L-01">백제편 이야기에서 다시 보기 →</a><a class="btn sm line" href="#M-01">땅따먹기 '황산벌' 지역 보기 →</a></div></div></div>`)
+    <div class="dacts"><a class="tlink" href="#L-01">백제편 이야기에서 다시 보기<svg class="arr" viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h25M20.5 1l5.5 5-5.5 5"/></svg></a></div></div></div>`)
 };
 S['D-02'] = {
   html: () => dexPage('광개토대왕릉비', '유물·유적', `<div class="dbody a-up d2"><div class="im" style="background-image:url(${IMG}stele.jpg);background-color:#f3ecdd;background-size:contain;background-repeat:no-repeat" role="img" aria-label="높이 약 6.4m의 네모난 돌기둥 모양 비석, 네 면에 한자가 빼곡히 새겨져 있음"></div><div>
@@ -981,7 +988,7 @@ S['D-02'] = {
     <p class="more">고구려의 건국 이야기, 광개토대왕이 넓힌 영토와 정복 활동, 왕릉을 지키는 사람들(수묘인)에 관한 내용이 새겨져 있어요.</p>
     <div class="think"><small>${ic('bulb')}이렇게 생각해 보세요</small>장수왕은 왜 아버지의 업적을 커다란 비석에 새겼을까요?</div>
     <div class="kws">${['#광개토대왕', '#장수왕', '#영락'].map((k) => `<span>${k}</span>`).join('')}</div>
-    <div class="dacts"><a class="btn sm" href="#L-01">3차시 이야기에서 다시 보기 →</a><a class="btn sm line" href="#M-01">땅따먹기 '국내성' 지역 보기 →</a></div></div></div>`)
+    <div class="dacts"><a class="tlink" href="#L-01">3차시 이야기에서 다시 보기<svg class="arr" viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h25M20.5 1l5.5 5-5.5 5"/></svg></a></div></div></div>`)
 };
 S['C-01'] = {
   html: () => `${S['D-01'].html()}<div class="scrim" style="inset:64px 0 0 0;background:rgba(18,22,30,.25)"></div>
@@ -997,17 +1004,64 @@ S['C-01'] = {
 };
 
 /* ---------- 게시판 ---------- */
+const FEED_ST = [['av_face', '내 소식', 'me'], ['cut3', '바람', ''], ['cut2', '별빛', ''], ['cut1', '새벽', ''], ['teacher-face', '선생님', 'seen'], ['cut2', '노을', 'seen'], ['cut3', '이슬', 'seen']];
+const FEED = [
+  { av: 'av_face', n: '하늘', tag: '#인생네컷', t: '방금 전', imgs: ['cut2', 'cut3'], like: 12, on: true, c: 3, tx: '문무왕이랑 기벌포에서 한 컷! 드디어 6장 다 모았다!' },
+  { av: 'cut3', n: '바람', tag: '#스토리캡처', t: '10분 전', imgs: ['palace'], warn: true, like: 15, c: 6, tx: '이 경고 처음 봄ㅋㅋ 김춘추한테 혼자 싸우자고 했다가 혼남' },
+];
 S['P-01'] = {
-  html: () => `${header('feed')}<div class="page">
-    <h1 class="h1 a-up">${bud('board', 'h1b')}우리 반 게시판</h1><p class="sub a-up d1">0차시에 정한 이름(실명 또는 닉네임)과 아바타로 활동해요 · 게시물은 선생님이 관리해요</p>
-    <div class="feedwrap">
-      <div class="side a-up d1"><a class="on" href="#P-01">${ic('home')}홈</a><a href="#P-01">${ic('user')}내 피드</a><div style="font-size:12px;color:var(--mute);font-weight:700;margin:12px 14px 4px">해시태그</div><a href="#P-01">#인생네컷</a><a href="#P-01">#스토리캡처</a><a href="#P-01">#학습후기</a></div>
-      <div class="posts">
-        <div class="post d2"><div class="h">${ph3(0)}<div>하늘<small>#인생네컷 · 방금 전</small></div></div><div class="img two"><div style="background-image:url(${IMG}cut2.jpg)"></div><div style="background-image:url(${IMG}cut3.jpg)"></div></div><div class="tx">문무왕이랑 기벌포에서 한 컷! 드디어 6장 다 모았다!</div><div class="ac"><span class="lk on"><span class="heart">${ic('heart')}</span>12</span><span>${ic('chat')}3</span></div></div>
-        <div class="post d3"><div class="h">${ph3(2)}<div>바람<small>#스토리캡처 · 10분 전</small></div></div><div class="img" style="background-image:url(${IMG}palace.jpg);height:220px;position:relative"><div style="position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:80%;padding:12px 16px;border-radius:var(--r);background:rgba(255,255,255,.95);font-weight:800;color:var(--bad)">${ic('alert')}역사가 바뀌려 하고 있어!</div></div><div class="tx">이 경고 처음 봄ㅋㅋ 김춘추한테 혼자 싸우자고 했다가 혼남</div><div class="ac"><span class="lk">${ic('heart')}15</span><span>${ic('chat')}6</span></div></div>
-      </div>
-      <div class="side a-up d3" style="gap:14px"><a class="btn" href="#P-02">＋ 새 게시물 올리기</a><div class="hot"><b style="font-size:14px">${ic('flame')}우리 반 인기 게시물</b>${[['cut2', '별빛', '황산벌 선택지에서 두 번 틀렸는데…', 8], ['cut3', '바람', '역사가 바뀌려 하고 있어!!', 15], ['cut1', '새벽', '수료증 받았다!', 11]].map(([im, n, t, k]) => `<div><i style="background-image:url(${IMG}${im}.jpg)"></i><div>${t}<small>${n} · ${ic('heart')} ${k}</small></div></div>`).join('')}</div></div>
-    </div></div>${fab()}`
+  html: () => `${header('feed')}<div class="ig">
+    <nav class="ig-nav a-up">
+      <b class="ig-title">우리 반 게시판</b>
+      <a class="on" href="#P-01">${ic('home')}홈</a>
+      <a href="#P-01">${ic('user')}내 피드</a>
+      <a href="#P-02">${ic('plussq')}새 게시물</a>
+      <small>해시태그</small>
+      ${['인생네컷', '스토리캡처', '학습후기'].map((t) => `<a href="#P-01">${ic('hash')}${t}</a>`).join('')}
+    </nav>
+    <main class="ig-feed">
+      <div class="ig-st a-up">${FEED_ST.map(([im, n, k]) => `<div class="${k}"><i style="background-image:url(${IMG}${im}.jpg)"></i>${k === 'me' ? '<em>+</em>' : ''}<span>${n}</span></div>`).join('')}</div>
+      ${FEED.map((f, pi) => `<article class="ig-post a-up d${pi + 1}">
+        <header><i style="background-image:url(${IMG}${f.av}.jpg)"></i><div><b>${f.n}</b><span> · ${f.t}</span><small>${f.tag}</small></div><button aria-label="더 보기">${ic('more')}</button></header>
+        <div class="ig-media" data-i="0">
+          <div class="ig-track">${f.imgs.map((im) => `<div style="background-image:url(${IMG}${im}.jpg)"></div>`).join('')}</div>
+          ${f.warn ? `<div class="ig-warn">${ic('alert')}역사가 바뀌려 하고 있어!</div>` : ''}
+          ${f.imgs.length > 1 ? `<span class="ig-cnt">1/${f.imgs.length}</span><button class="ig-arr l" aria-label="이전 사진">${ic('chevl')}</button><button class="ig-arr r" aria-label="다음 사진">${ic('chevr')}</button>` : ''}
+        </div>
+        <div class="ig-ac"><button class="lk ${f.on ? 'on' : ''}" aria-label="좋아요">${ic('heart')}</button><button aria-label="댓글">${ic('chat')}</button><button aria-label="공유">${ic('send')}</button>
+          ${f.imgs.length > 1 ? `<span class="ig-dots">${f.imgs.map((_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</span>` : '<span class="ig-dots"></span>'}
+          <button class="bm" aria-label="저장">${ic('bookmark')}</button></div>
+        <p class="ig-likes">좋아요 <b data-n="${f.like}">${f.like}</b>개</p>
+        <p class="ig-cap"><b>${f.n}</b> ${f.tx}</p>
+        <a class="ig-more" href="#P-01">댓글 ${f.c}개 모두 보기</a>
+        <div class="ig-cm"><input placeholder="댓글 달기…" aria-label="댓글 달기"><span>게시</span></div>
+      </article>`).join('')}
+    </main>
+    <aside class="ig-side a-up d2">
+      <div class="ig-me"><i style="background-image:url(${IMG}av_face.jpg)"></i><div><b>하늘</b><span>3학년 2반 · 신라</span></div><a href="#A-01">아바타 바꾸기</a></div>
+      <a class="ig-new" href="#P-02">${ic('plussq')}새 게시물 올리기</a>
+      <div class="ig-hd"><b>우리 반 인기 게시물</b><a href="#P-01">모두 보기</a></div>
+      ${[['cut2', '별빛', '황산벌 선택지에서 두 번 틀렸는데…', 8], ['cut3', '바람', '역사가 바뀌려 하고 있어!!', 15], ['cut1', '새벽', '수료증 받았다!', 11]].map(([im, n, t, k]) => `<a class="ig-hot" href="#P-01"><i style="background-image:url(${IMG}${im}.jpg)"></i><div><b>${t}</b><span>${n} · 좋아요 ${k}개</span></div></a>`).join('')}
+      <p class="ig-foot">0차시에 정한 이름(실명 또는 닉네임)과 아바타로 활동해요 · 게시물은 선생님이 관리해요</p>
+    </aside>
+  </div>${fab()}`,
+  init() {
+    $$('.ig-post').forEach((post) => {
+      const m = $('.ig-media', post), tr = $('.ig-track', post), n = tr.children.length;
+      const go = (d) => {
+        const i = Math.max(0, Math.min(n - 1, +m.dataset.i + d)); m.dataset.i = i;
+        tr.style.transform = `translateX(${-i * 100}%)`;
+        const c = $('.ig-cnt', post); if (c) c.textContent = `${i + 1}/${n}`;
+        $$('.ig-dots i', post).forEach((x, k) => x.classList.toggle('on', k === i));
+      };
+      $$('.ig-arr', post).forEach((b) => b.onclick = () => go(b.classList.contains('r') ? 1 : -1));
+      const lk = $('.lk', post), num = $('.ig-likes b', post);
+      const like = (force) => { const on = force ?? !lk.classList.contains('on'); if (on === lk.classList.contains('on')) return; lk.classList.toggle('on', on); num.textContent = +num.textContent + (on ? 1 : -1); lk.classList.remove('pop'); void lk.offsetWidth; lk.classList.add('pop'); };
+      lk.onclick = () => like();
+      m.ondblclick = () => like(true);
+      $('.bm', post).onclick = (e) => e.currentTarget.classList.toggle('on');
+    });
+  }
 };
 const EMO = ['sparkle', 'crown', 'heart', 'sword', 'gate', 'camera', 'flame', 'laugh'];
 const MYCUTS = [['cut1', '1차시', '삼국의 성립'], ['cut2', '2차시', '중앙 집권'], ['cut3', '3차시', '백제·고구려'], ['cut1', '4차시', '신라의 성장'], ['cut3', '5차시', '수·당과 고구려'], ['cut2', '6차시', '기벌포 · 문무왕']];

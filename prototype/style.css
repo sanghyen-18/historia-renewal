@@ -1344,3 +1344,151 @@ b,strong,.btn,.pill,.hd nav a.on,.tabs button,.lg-tabs a{font-weight:600}
 .hm-ref u{border-bottom-color:var(--ink)}
 .hm-chip{background:none;padding:0;height:auto;border-radius:0;color:var(--mute)}
 .hm-chip i{background:var(--ink)}
+/* 학습 메뉴 배너 (수정): 사진은 선명하게, 가장자리만 살짝 배경으로 풀어요 */
+.lm-ban{background:var(--brand);color:#fff;border-radius:0;overflow:hidden;height:230px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent),linear-gradient(transparent,#000 22px,#000 calc(100% - 22px),transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent),linear-gradient(transparent,#000 22px,#000 calc(100% - 22px),transparent);mask-composite:intersect}
+.lm-ban img{inset:0;width:100%;height:100%;opacity:.55;filter:none;-webkit-mask-image:none;mask-image:none}
+.lm-ban::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,20,18,.75),rgba(15,20,18,.1))}
+.lm-bx{left:52px;bottom:38px}
+.lm-bx small,.lm-bx p{color:rgba(255,255,255,.85)}
+
+/* ---------- 게시판 P-01 (2026-12): 사진 피드형 — 흰 배경, 카드 없이 얇은 구분선 ---------- */
+body[data-screen="P-01"] #app{background:#fff}
+body[data-screen="P-01"] .hd{background:rgba(255,255,255,.9)}
+.ig{display:grid;grid-template-columns:240px minmax(0,470px) 320px;justify-content:center;gap:64px;padding:28px 32px 120px}
+.ig-nav{position:sticky;top:92px;align-self:start;display:flex;flex-direction:column;gap:2px}
+.ig-title{font-size:20px;font-weight:700;letter-spacing:-.03em;padding:4px 12px 18px}
+.ig-nav a{display:flex;align-items:center;gap:14px;padding:11px 12px;border-radius:8px;font-size:15px;color:var(--ink);text-decoration:none;transition:background .15s}
+.ig-nav a:hover{background:var(--soft)}
+.ig-nav a.on{font-weight:700}
+.ig-nav a .ic{width:22px;height:22px}
+.ig-nav a.on .ic{stroke-width:2.4}
+.ig-nav small{font-size:12px;color:var(--mute);font-weight:600;padding:18px 12px 4px}
+.ig-st{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 18px;margin-bottom:8px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.ig-st>div{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:66px;flex:none;cursor:pointer}
+.ig-st i{width:62px;height:62px;border-radius:50%;background:center/cover;box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px var(--ink)}
+.ig-st .seen i{box-shadow:0 0 0 2.5px #fff,0 0 0 3.5px #d6d4ce}
+.ig-st .me i{box-shadow:none}
+.ig-st em{position:absolute;right:2px;top:44px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;border:2px solid #fff;font-style:normal;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+.ig-st span{font-size:12px;color:var(--ink2);max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ig-post{padding:18px 0 22px;border-bottom:1px solid var(--line)}
+.ig-post header{display:flex;align-items:center;gap:10px;padding-bottom:12px}
+.ig-post header i{width:34px;height:34px;border-radius:50%;background:center/cover;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink);flex:none}
+.ig-post header div{flex:1;font-size:14px;line-height:1.3}
+.ig-post header b{font-weight:700}
+.ig-post header span{color:var(--mute)}
+.ig-post header small{display:block;font-size:12px;color:var(--mute)}
+.ig-post button{background:none;border:0;padding:0;cursor:pointer;color:var(--ink);display:inline-flex}
+.ig-post header button .ic{width:22px;height:22px}
+.ig-media{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:#000;user-select:none}
+.ig-track{display:flex;height:100%;transition:transform .35s var(--soft-ease)}
+.ig-track div{flex:0 0 100%;height:100%;background:center/cover}
+.ig-cnt{position:absolute;right:12px;top:12px;padding:4px 9px;border-radius:6px;background:rgba(20,20,20,.7);color:#fff;font-size:12px;font-weight:600}
+.ig-arr{position:absolute;top:50%;margin-top:-14px;width:28px;height:28px;border-radius:50%!important;background:rgba(255,255,255,.9)!important;justify-content:center;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.ig-arr .ic{width:16px;height:16px}
+.ig-arr.l{left:10px}.ig-arr.r{right:10px}
+.ig-media[data-i="0"] .ig-arr.l,.ig-media[data-i="1"] .ig-arr.r{display:none}
+.ig-warn{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:84%;display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:8px;background:rgba(255,255,255,.96);font-weight:700;color:var(--bad);font-size:15px}
+.ig-warn .ic{width:18px;height:18px}
+.ig-ac{display:flex;align-items:center;gap:16px;padding:12px 0 8px}
+.ig-ac .ic{width:24px;height:24px}
+.ig-ac .lk.on{color:var(--bad)}
+.ig-ac .lk.on .ic{fill:var(--bad);stroke:var(--bad)}
+.ig-ac .lk.pop{animation:igPop .35s var(--pop)}
+@keyframes igPop{40%{transform:scale(1.25)}}
+.ig-ac .bm.on .ic{fill:var(--ink)}
+.ig-dots{flex:1;display:flex;justify-content:center;gap:4px;margin-right:40px}
+.ig-dots i{width:6px;height:6px;border-radius:50%;background:#d6d4ce}
+.ig-dots i.on{background:var(--ink)}
+.ig-likes{font-size:14px;font-weight:600}
+.ig-likes b{font-weight:700}
+.ig-cap{font-size:14px;line-height:1.55;margin-top:6px}
+.ig-cap b{font-weight:700;margin-right:4px}
+.ig-more{display:block;margin-top:6px;font-size:14px;color:var(--mute);text-decoration:none}
+.ig-cm{display:flex;align-items:center;margin-top:8px}
+.ig-cm input{flex:1;border:0;outline:0;background:none;font:inherit;font-size:14px;padding:4px 0;color:var(--ink)}
+.ig-cm span{font-size:14px;font-weight:600;color:var(--mute);opacity:.6}
+.ig-cm:focus-within span{opacity:1;color:var(--ink)}
+.ig-side{position:sticky;top:92px;align-self:start;padding-top:8px}
+.ig-me{display:flex;align-items:center;gap:12px}
+.ig-me i{width:46px;height:46px;border-radius:50%;background:center/cover;flex:none}
+.ig-me div{flex:1;font-size:14px;line-height:1.35}
+.ig-me b{display:block;font-weight:700}
+.ig-me span{color:var(--mute)}
+.ig-me a,.ig-hd a{font-size:12.5px;font-weight:700;color:var(--ink);text-decoration:none}
+.ig-me a:hover,.ig-hd a:hover{text-decoration:underline}
+.ig-new{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px;height:42px;border-radius:8px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;text-decoration:none}
+.ig-new .ic{width:18px;height:18px}
+.ig-hd{display:flex;justify-content:space-between;align-items:center;margin:26px 0 8px}
+.ig-hd b{font-size:14px;font-weight:700;color:var(--mute)}
+.ig-hot{display:flex;align-items:center;gap:12px;padding:7px 0;color:inherit;text-decoration:none}
+.ig-hot i{width:44px;height:44px;border-radius:4px;background:center/cover;flex:none}
+.ig-hot div{min-width:0;font-size:13.5px;line-height:1.35}
+.ig-hot b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ig-hot span{font-size:12.5px;color:var(--mute)}
+.ig-foot{margin-top:26px;font-size:12px;line-height:1.6;color:#a3a7a4}
+@media (max-width:1180px){.ig{grid-template-columns:200px minmax(0,470px);gap:40px}.ig-side{display:none}}
+/* 도감 목록: 공책처럼 오른쪽 가운데 펀치 구멍 + 다음 칸과 잇는 링 */
+.dlist{gap:12px}
+.dli{position:relative;padding-right:52px}
+.dli::before{content:"";position:absolute;right:20px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1.5px 2.5px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.05)}
+.dli:not(:last-child)::after{content:"";position:absolute;z-index:3;top:50%;right:-14px;width:40px;height:calc(100% + 12px);box-sizing:border-box;
+  border:3px solid #a9adb3;border-left:0;border-radius:0 16px 16px 0;pointer-events:none;
+  box-shadow:inset -1px 0 0 rgba(255,255,255,.55),1px 1px 2px rgba(0,0,0,.12)}
+
+/* 글자 링크 + 화살표 (홈 화면과 같은 모양) */
+.tlink{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--ink);text-decoration:none;padding:5px 0;border-bottom:2px solid currentColor;align-self:flex-start}
+.tlink .arr{width:28px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--pop)}
+.tlink:hover .arr{transform:translateX(6px)}
+.tlink.sub{color:#5b605c;border-bottom-color:transparent}
+.tlink.sub:hover{color:var(--ink);border-bottom-color:currentColor}
+.dacts{flex-direction:column;align-items:flex-start;gap:14px!important;margin-top:22px!important}
+/* 도감 링크 두 줄: 같은 너비로 맞추고 화살표를 오른쪽 끝에 세로로 맞춰요 */
+.dacts{display:grid!important;justify-content:start;row-gap:16px!important}
+.dacts .tlink{margin:0!important;height:auto;padding:5px 0;justify-content:space-between;gap:16px;line-height:1.3}
+.tlink .arr{width:24px}
+/* 도감 링크 하나: 위 본문 너비에 맞춰 길게, 글자 조금 크게 */
+.dacts{display:block!important}
+.dacts .tlink{display:flex;width:100%;font-size:17px;padding:8px 0}
+/* 도감 "이렇게 생각해 보세요": 배경 없이 본문과 같은 줄에 맞춰요 */
+.dbody .think{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;margin-top:22px}
+
+/* 지난 이야기: 퍼즐 조각처럼 이어 붙이기 — 이음매마다 크기·높이·방향이 조금씩 달라요 */
+.past{gap:4px}
+.past .it{position:relative;border-radius:0}
+.past .it:first-child{border-radius:12px 0 0 12px}
+.past .it:last-child{border-radius:0 12px 12px 0}
+.past .it+.it::before,.past .it+.it::after{content:"";position:absolute;top:var(--y);border-radius:50%;pointer-events:none}
+.past .it+.it::before{width:calc(var(--d) + 4px);height:calc(var(--d) + 4px);margin-top:calc(var(--d) / -2 - 2px);background:var(--bg)}
+.past .it+.it::after{width:var(--d);height:var(--d);margin-top:calc(var(--d) / -2);background:#fff;z-index:2}
+.past .it:nth-child(2){--d:16px;--y:40%}
+.past .it:nth-child(2)::after{left:-6.0px}
+.past .it:nth-child(2)::before{left:-8.0px;clip-path:inset(-2px -2px -2px 8.0px)}
+.past .it:nth-child(3){--d:13px;--y:62%}
+.past .it:nth-child(3)::after{left:-11.0px}
+.past .it:nth-child(3)::before{left:-13.0px;clip-path:inset(-2px 8.0px -2px -2px)}
+.past .it:nth-child(4){--d:18px;--y:50%}
+.past .it:nth-child(4)::after{left:-6.0px}
+.past .it:nth-child(4)::before{left:-8.0px;clip-path:inset(-2px -2px -2px 8.0px)}
+.past .it:nth-child(5){--d:14px;--y:34%}
+.past .it:nth-child(5)::after{left:-12.0px}
+.past .it:nth-child(5)::before{left:-14.0px;clip-path:inset(-2px 8.0px -2px -2px)}
+/* AI 챗봇 버튼: 둥근 말풍선 + 오른쪽 아래 꼬리 */
+.fab{border-radius:28px 28px 8px 28px!important;overflow:visible}
+.fab::after{content:"";position:absolute;right:-7px;bottom:0;width:18px;height:16px;background:inherit;clip-path:path("M0 0 C2 8 8 14 18 16 C10 16 3 14 0 12 Z")}
+/* 학습 메뉴 배너: 아주 살짝만 흐리게, 가장자리도 조금 더 부드럽게 */
+.lm-ban img{filter:blur(1.6px) saturate(.95);transform:scale(1.03);opacity:.5}
+.lm-ban{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent),linear-gradient(transparent,#000 30px,#000 calc(100% - 30px),transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent),linear-gradient(transparent,#000 30px,#000 calc(100% - 30px),transparent)}
+.lm-ban::after{background:linear-gradient(90deg,rgba(15,20,18,.7),rgba(15,20,18,.2))}
+/* 챗봇 말풍선 꼬리: 더 굵고 또렷하게 */
+.fab::after{right:-11px;bottom:0;width:28px;height:24px;clip-path:path("M0 0 C2 10 10 19 28 24 C16 24.5 6 23 0 20 Z")}
+
+/* 채팅 말풍선 꼬리: 안내인 말은 왼쪽 아래, 내 말은 오른쪽 아래 */
+.hm-m{position:relative}
+.hm-m:not(.card)::after{content:"";position:absolute;bottom:0;width:18px;height:16px;background:inherit;pointer-events:none}
+.hm-m:not(.me):not(.card){border-bottom-left-radius:6px}
+.hm-m:not(.me):not(.card)::after{left:-7px;clip-path:path("M18 0 C16 7 11 13 0 16 C8 16.4 14 15.4 18 13 Z")}
+.hm-m.me{border-bottom-right-radius:6px}
+.hm-m.me::after{right:-7px;clip-path:path("M0 0 C2 7 7 13 18 16 C10 16.4 4 15.4 0 13 Z")}

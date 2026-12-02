@@ -219,6 +219,14 @@ b,strong,.btn,.pill,.hd nav a.on,.tabs button,.lg-tabs a{font-weight:600}
 .st b span{font-size:16px;font-weight:500}
 .st .bar{height:3px;background:rgba(255,255,255,.14);margin-top:16px}
 .st .bar i{background:#fff!important}
+
+/* 채팅 말풍선 꼬리: 안내인 말은 왼쪽 아래, 내 말은 오른쪽 아래 */
+.win .m{position:relative}
+.win .m:not(.card)::after{content:"";position:absolute;bottom:0;width:18px;height:16px;background:inherit;pointer-events:none}
+.win .m:not(.me):not(.card){border-bottom-left-radius:6px}
+.win .m:not(.me):not(.card)::after{left:-7px;clip-path:path("M18 0 C16 7 11 13 0 16 C8 16.4 14 15.4 18 13 Z")}
+.win .m.me{border-bottom-right-radius:6px}
+.win .m.me::after{right:-7px;clip-path:path("M0 0 C2 7 7 13 18 16 C10 16.4 4 15.4 0 13 Z")}
 </style>
 </head>
 <body>
