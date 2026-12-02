@@ -12,20 +12,21 @@ const wait = (ms) => new Promise((r) => setTimeout(r, CAP ? 0 : ms));
 const NAV = [['learn', '학습공간', 'L-01'], ['map', '땅따먹기', 'M-01'], ['board', '보드게임', 'B-01'], ['feed', '게시판', 'P-01'], ['dex', '도감', 'D-01']];
 const header = (on) => `
 <header class="hd">
-  <a class="logo" href="#H-01"><img src="${IMG}logo.png" alt="Historia"></a>
+  <a class="logo" href="#H-02"><img src="${IMG}logo.png" alt="Historia"></a>
   <nav>${NAV.map(([k, t, h]) => `<a href="#${h}" class="${k === on ? 'on' : ''}">${t}</a>`).join('')}</nav>
   <div class="right">
     <div class="prog">전체 진행률 <span class="bar"><i style="width:83%"></i></span><b>83%</b></div>
     <div class="me"><img src="${IMG}av_face.jpg" alt="">하늘</div>
-    <a class="mode" href="../index.html">학생용 · 모드 전환</a>
+    <a class="mode" href="../index.html">로그아웃</a>
   </div>
 </header>`;
 const theader = (on) => `
 <header class="hd teacher">
   <a class="logo" href="#T-01"><img src="${IMG}logo.png" alt="Historia" style="display:inline;height:26px"><span class="tbadge">교사용</span></a>
   <nav>${[['dash', '학습 통계', 'T-01'], ['stu', '학생별 현황', 'T-02'], ['fb', '자기성찰 피드백', 'T-03'], ['b', '게시판 관리', 'P-01']].map(([k, t, h]) => `<a href="#${h}" class="${k === on ? 'on' : ''}">${t}</a>`).join('')}</nav>
-  <div class="right"><span>3학년 2반 · 24명</span><a class="mode" href="../index.html">모드 전환</a><div class="me"><img src="${IMG}teacher-face.jpg" alt="" style="border-color:var(--ink)">김 선생님</div></div>
+  <div class="right"><span>3학년 2반 · 24명</span><a class="mode" href="../index.html">로그아웃</a><div class="me"><img src="${IMG}teacher-face.jpg" alt="" style="border-color:var(--ink)">김 선생님</div></div>
 </header>`;
+const gheader = () => `<header class="hd lg-hd"><a class="logo" href="../index.html"><img src="${IMG}logo.png" alt="Historia"></a><nav></nav><div class="right"><a class="mode" href="#H-00">로그인</a></div></header>`;
 const fab = () => `<button class="fab" onclick="location.hash='C-01'"><span data-buddy="guide" data-mood="happy"></span>AI 챗봇에게 물어보기</button>`;
 /* 역사 친구들 (buddies.js) */
 const bud = (k, cls = '', attrs = '') => `<span data-buddy="${k}" class="${cls}" ${attrs}></span>`;
@@ -149,7 +150,7 @@ S['H-00'] = {
   },
   init() {
     const t = qp('role') === 't';
-    $('#lgForm').addEventListener('submit', (e) => { e.preventDefault(); if (window.Buddies) Buddies.cheer($('#lgCrew'), 70); setTimeout(() => { location.hash = t ? 'T-01' : 'H-01'; }, CAP ? 0 : 650); });
+    $('#lgForm').addEventListener('submit', (e) => { e.preventDefault(); if (window.Buddies) Buddies.cheer($('#lgCrew'), 70); setTimeout(() => { location.hash = t ? 'T-01' : 'H-02'; }, CAP ? 0 : 650); });
     const shy = (on) => $$('.lg [data-buddy]').forEach((el) => { el.dataset.mood = on ? 'happy' : ''; });
     $('#lgPw').addEventListener('focus', () => shy(true));
     $('#lgPw').addEventListener('blur', () => shy(false));
@@ -184,14 +185,14 @@ const HM_CHAT = [
   ['g', '맞아요. 실시간 수업이 시작되면 열리고, 팀이 함께 말판을 돌려요. 그 전에 스토리부터 끝내 둬요!'],
 ];
 S['H-01'] = {
-  nav: '', html: () => `${header('')}
+  nav: '', html: () => `${gheader()}
   <div class="hm">
   <section class="hm-hero">
     <div class="hm-top">
       <h1 class="hm-h1 hm-rv">역사 친구들과<br>삼국 시대로 떠나요.</h1>
       <p class="hm-side hm-rv"><b>읽고 외우는 역사 대신,</b> 인물과 대화하고 지도를 넓히고 팀과 겨루며 삼국 통일의 과정을 스스로 정리해요.</p>
     </div>
-    <div class="hm-btns hm-rv"><a class="btn" href="#H-02">여행 시작하기 →</a><a class="btn line" href="#A-01">0차시 · 내 아바타 만들기</a></div>
+    <div class="hm-btns hm-rv"><a class="btn" href="#H-00">로그인하고 시작하기 →</a><a class="btn line" href="#A-01">0차시 · 내 아바타 만들기</a></div>
     <div class="hm-win hm-rv">
       <aside class="hm-sb">
         <div class="hm-tb"><div class="hm-dots"><i></i><i></i><i></i></div><div class="hm-ic"><span>⌕</span><span>＋</span></div></div>
@@ -216,10 +217,10 @@ S['H-01'] = {
   </section>
   <section class="hm-cta">
     <h2 class="hm-h2 hm-rv">오늘의 시간 여행,<br>지금 시작해요.</h2>
-    <div class="hm-btns hm-rv" style="justify-content:center"><a class="btn" href="#H-02">오늘의 학습 보기 →</a><a class="btn line" href="#A-01">0차시 · 내 아바타 만들기</a></div>
+    <div class="hm-btns hm-rv" style="justify-content:center"><a class="btn" href="#H-00">로그인하고 시작하기 →</a><a class="btn line" href="#A-01">0차시 · 내 아바타 만들기</a></div>
     <div class="hm-peek">${[['gogu', 14, -28], ['baek', 30, -24], ['guide', 44, -30], ['silla', 60, -18], ['gaya', 75, -26]].map(([k, l, b]) => bud(k, '', `style="left:${l}%;bottom:${b}px${k === 'guide' ? ';width:150px;height:150px' : ''}"`)).join('')}</div>
   </section>
-  </div>${fab()}`,
+  </div>`,
   init() {
     const root = $('.hm');
     const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -325,40 +326,49 @@ S['A-01'] = {
 
 /* 02 오늘의 학습 */
 const WEEKS = [['0차시', '아바타 만들기', '10/19', '완료', ''], ['1차시', '삼국과 가야의 형성', '10/26', '완료', ''], ['2차시', '중앙 집권 체제의 정비', '11/2', '완료', ''], ['3차시', '백제·고구려의 세력 확대', '11/9', '지각 제출', 'late'], ['4차시', '새로운 강자 신라', '11/16', '완료', ''], ['5차시', '수·당과 고구려', '11/23', '완료', ''], ['6차시', '삼국 통일의 과정', '11/30', '오늘 · 실시간', 'now']];
+const LM_TODAY = [
+  ['1', '대화형 스토리', '10분 · 역사 인물과 대화하며 선택지를 골라요', 'silla', 'L-01'],
+  ['2', '땅따먹기', '5분 · 스토리를 마치면 열려요', 'gogu', ''],
+  ['3', '팀 대항 보드게임', '40분 · 실시간 수업이 시작되면 모든 팀이 함께 시작해요', 'baek', ''],
+  ['4', '자기성찰', '5분 · 오늘 이해한 점과 다시 볼 점을 정리해요', 'gaya', ''],
+];
+const LM_ANY = [
+  ['역사도감', '이야기에서 만난 인물·사건·유물 카드', 'dex', 'D-01'],
+  ['게시판 · 인생네컷', '모은 인생네컷을 꾸며 반 친구들과 나눠요', 'board', 'P-01'],
+  ['내 아바타', '0차시에 만든 아바타를 다시 꾸며요', 'guide', 'A-01'],
+];
 S['H-02'] = {
   html: () => `${header('')}
-  <div class="page td">
-    <div class="eyebrow2 a-up"><b>6차시</b><i></i>실시간 쌍방향 수업 · 11월 30일(월)</div>
-    <div class="td-top">
-      <h1 class="td-h1 a-up d1">하늘 님, 오늘은<br>마지막 여행이에요.</h1>
-      <div class="a-up d2">${say('guide', '시간 안내인', '지금까지 1~5차시를 모두 마쳤어요. 오늘은 <b>삼국 통일의 과정</b>을 정리하고 삼국 시대 전체를 복습해요.')}</div>
-    </div>
-    <div class="td-steps">
-      ${[['1', '대화형 스토리', '학습공간 · 10분', 'silla', '지금 할 차례', 'L-01'], ['2', '땅따먹기', '스토리 후 열림 · 5분', 'gogu', ic('lock') + ' 잠김', ''], ['3', '보드게임', '수업 시작 시 열림 · 40분', 'baek', ic('lock') + ' 잠김', ''], ['4', '자기성찰', '마무리 · 5분', 'gaya', ic('lock') + ' 잠김', '']].map(([n, t, s, k, st, h], i) => `
-      <${h ? `a href="#${h}"` : 'div'} class="td-step a-up d${i + 2} ${h ? 'open' : 'lock'}">
-        <div class="td-sh"><span class="td-n">${n}</span>${bud(k, '', h ? 'data-mood="happy"' : '')}</div>
-        <b>${t}</b><small>${s}</small><span class="td-st">${st}</span>
-      </${h ? 'a' : 'div'}>`).join('')}
-    </div>
-    <div class="td-two">
-      <div class="td-lesson a-up d3">
+  <div class="lm">
+    <aside class="lm-sb a-up">
+      <div class="lm-me"><img src="${IMG}av_face.jpg" alt=""><div><b>하늘</b><span>3학년 2반 · 신라</span></div></div>
+      <div class="lm-prog"><div><span>전체 진행률</span><b>83%</b></div><div class="lm-bar"><i style="width:83%"></i></div></div>
+      <div class="lm-h">나의 차시</div>
+      <div class="lm-wk">${WEEKS.map(([n, t, d, st, c]) => `<div class="${c}"><small>${n} · ${d}</small><b>${t}</b><em>${st}</em></div>`).join('')}</div>
+      <p class="lm-tip">주 1차시를 권장해요. 기간이 지나도 학습할 수 있고, 지각 제출로 기록돼요.</p>
+    </aside>
+    <main class="lm-main">
+      <section class="lm-ban a-up d1">
         <img src="${IMG}hwangsan.jpg" alt="">
-        <div class="td-lx"><span class="pill" style="background:rgba(255,255,255,.18);color:#fff">오늘의 차시</span>
-          <h2>삼국 통일의 과정 – 마지막 복습</h2>
-          <p>648년 나당 동맹부터 676년 삼국 통일까지 · 60분</p>
-          <a class="btn" href="#L-01" style="background:#fff;color:var(--ink)">오늘의 이야기 시작하기 →</a></div>
+        <div class="lm-bx">
+          <small>6차시 · 11월 30일(월) · 실시간 쌍방향 60분</small>
+          <h1>삼국 통일의 과정 – 마지막 복습</h1>
+          <p>648년 나당 동맹부터 676년 삼국 통일까지 정리해요.</p>
+        </div>
+      </section>
+      <div class="lm-sh a-up d2"><h2>오늘 할 활동</h2><span>순서대로 열려요</span></div>
+      <div class="lm-list">
+      ${LM_TODAY.map(([n, t, m, k, h], i) => `<${h ? `a href="#${h}"` : 'div'} class="lm-row a-up d${i + 2} ${h ? 'open' : 'lock'}">
+        <span class="lm-n">${n}</span>${bud(k, '', h ? 'data-mood="happy"' : '')}
+        <div class="lm-tx"><b>${t}</b><small>${m}</small></div>
+        ${h ? '<span class="btn sm">시작하기</span>' : `<span class="lm-lock">${ic('lock')}잠김</span>`}
+      </${h ? 'a' : 'div'}>`).join('')}
       </div>
-      <div class="td-notice card a-up d4">
-        <b style="font-size:17px;font-weight:700">수업 전에 확인해요</b>
-        <div class="td-row">${bud('baek')}<div><b>보드게임은 실시간 수업이 시작되면 열려요</b><span>그 전에는 잠겨 있고, 모든 팀이 함께 시작해요.</span></div></div>
-        <div class="td-row">${bud('gogu')}<div><b>땅따먹기 순위는 상위 5명만 공개돼요</b><span>내 순위는 나와 선생님만 볼 수 있어요.</span></div></div>
-        <div class="td-row">${bud('guide')}<div><b>궁금하면 언제든 AI 챗봇에게</b><span>답이 부족하면 선생님께 바로 물어볼 수 있어요.</span></div></div>
+      <div class="lm-sh a-up d4"><h2>언제든 볼 수 있어요</h2></div>
+      <div class="lm-list">
+      ${LM_ANY.map(([t, m, k, h], i) => `<a href="#${h}" class="lm-row open a-up d${i + 4}">${bud(k)}<div class="lm-tx"><b>${t}</b><small>${m}</small></div><span class="lm-go">열기 →</span></a>`).join('')}
       </div>
-    </div>
-    <div class="td-weeks a-up d5">
-      <div class="td-wh"><b>나의 차시 일정</b><span>주 1차시 권장 · 기간이 지나도 학습할 수 있어요 (지각 제출로 기록)</span></div>
-      <div class="td-wk">${WEEKS.map(([n, t, d, st, c]) => `<div class="${c}"><small>${n} · ${d}</small><b>${t}</b><span class="s">${st}</span></div>`).join('')}</div>
-    </div>
+    </main>
   </div>${fab()}`
 };
 
@@ -1095,7 +1105,7 @@ S['T-03'] = {
 
 /* ---------- 라우터 ---------- */
 function route() {
-  const raw = location.hash.slice(1) || 'H-01';
+  const raw = location.hash.slice(1) || 'H-00';
   const [id, q] = raw.split('?');
   HQ = new URLSearchParams(location.search); if (q) new URLSearchParams(q).forEach((v, k) => HQ.set(k, v));
   const scr = S[id] || S['H-01'];
