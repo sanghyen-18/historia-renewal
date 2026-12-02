@@ -1,82 +1,373 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>히스토리아 · 학생용 / 교사용 선택</title>
-  <meta name="description" content="중학교 3학년 역사② 삼국 시대 원격 학습 플랫폼 히스토리아">
-  <meta name="theme-color" content="#2F4A3E">
-  <style>
-    @font-face { font-family: "Pretendard"; src: url("prototype/assets/font/PretendardVariable.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
-    :root { --brand: #2F4A3E; --brand2: #24392F; --red: #8E2F27; --accent: #B8733D; --ink: #1b1f1d; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
-    body { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color: var(--ink); letter-spacing: -0.02em; -webkit-font-smoothing: antialiased; background: #1d2622; }
-    a { color: inherit; text-decoration: none; }
-    .top { position: fixed; inset: 0 0 auto 0; z-index: 5; height: 64px; display: flex; align-items: center; padding: 0 32px; background: #fff; border-bottom: 1px solid #e4e2dc; }
-    .top img { height: 26px; display: block; }
-    .top span { margin-left: 18px; padding-left: 18px; border-left: 1px solid #d6d6d0; font-size: 15px; font-weight: 700; }
-    .top .r { margin-left: auto; font-size: 13px; color: #6f7671; border: 0; font-weight: 500; }
-    .split { display: grid; grid-template-columns: 1fr 1fr; height: 100vh; height: 100svh; padding-top: 64px; }
-    .side { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 clamp(28px, 6vw, 96px) clamp(40px, 9vh, 96px); color: #fff; }
-    .side img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.22,.8,.24,1); }
-    .side::after { content: ""; position: absolute; inset: 0; transition: background .4s; }
-    .side.s::after { background: linear-gradient(0deg, rgba(36,57,47,.95) 0%, rgba(36,57,47,.55) 55%, rgba(36,57,47,.25) 100%); }
-    .side.t::after { background: linear-gradient(0deg, rgba(29,38,34,.96) 0%, rgba(29,38,34,.65) 55%, rgba(29,38,34,.35) 100%); }
-    .side > :not(img) { position: relative; z-index: 2; }
-    .side:hover img { transform: scale(1.04); }
-    .kick { display: inline-block; width: max-content; font-size: 14px; font-weight: 700; border-left: 3px solid var(--accent); padding-left: 12px; letter-spacing: .02em; }
-    .side h1 { font-size: clamp(40px, 4.6vw, 72px); font-weight: 300; letter-spacing: -0.04em; line-height: 1.1; margin-top: 18px; }
-    .side h1 b { font-weight: 800; }
-    .side p { font-size: clamp(15px, 1.15vw, 18px); line-height: 1.7; margin-top: 18px; color: rgba(255,255,255,.85); max-width: 520px; }
-    .side ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-    .side li { font-size: 13px; font-weight: 600; border: 1px solid rgba(255,255,255,.45); padding: 5px 12px; }
-    .go { display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 28px; margin-top: 34px; width: max-content; font-size: 17px; font-weight: 800; transition: background .2s; }
-    .s .go { background: var(--accent); color: #fff; }
-    .s .go:hover { background: #a5652f; }
-    .t .go { background: #fff; color: var(--brand2); }
-    .t .go:hover { background: #eceae4; }
-    .side + .side { border-left: 1px solid rgba(255,255,255,.18); }
-    .foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; height: 40px; display: flex; align-items: center; justify-content: center; gap: 24px; font-size: 12px; color: rgba(255,255,255,.6); background: rgba(29,38,34,.85); }
-    .foot a { text-decoration: underline; text-underline-offset: 3px; }
-    @media (max-width: 760px) {
-      .split { grid-template-columns: 1fr; height: auto; }
-      .side { min-height: 70vh; }
-      .side + .side { border-left: 0; border-top: 1px solid rgba(255,255,255,.18); }
-      .top span { display: none; }
-      .foot { position: static; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>히스토리아 · 역사 친구들과 떠나는 삼국 시대 시간 여행</title>
+<meta name="description" content="중학교 3학년 역사② 삼국 시대 원격 학습 플랫폼 히스토리아">
+<meta name="theme-color" content="#f6f5f1">
+<link rel="preload" href="prototype/assets/font/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Pretendard";src:url("prototype/assets/font/PretendardVariable.woff2") format("woff2-variations");font-weight:100 900;font-display:swap}
+:root{
+  --bg:#f6f5f1;--card:#ecebe5;--ink:#16191f;--ink2:#3c423e;--mute:#7a807c;--line:#dfddd6;
+  --brand:#2F4A3E;--brand2:#24392F;--brand-red:#8E2F27;--accent:#B8733D;
+  --goguryeo:#d9534f;--baekje:#4f8fd6;--silla:#f2b705;--gaya:#4caf7a;--war:#8b5cf6;
+  --pop:cubic-bezier(.2,.9,.3,1.15);--land:cubic-bezier(.2,0,0,1);--soft:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);letter-spacing:-.02em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* 헤더 */
+.hd{position:sticky;top:0;z-index:50;height:64px;display:flex;align-items:center;padding:0 28px;background:rgba(246,245,241,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.hd.sc{border-color:var(--line)}
+.hd .logo img{height:24px;display:block}
+.hd nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:28px;font-size:15px;color:var(--ink2)}
+.hd nav a:hover{color:var(--ink)}
+.hd .r{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:14px;color:var(--ink2)}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:600;transition:transform .2s var(--pop),background .2s}
+.pill.dark{background:var(--ink);color:#fff}.pill.dark:hover{background:#000;transform:translateY(-1px)}
+.pill.line{border:1px solid #cfcdc6}.pill.line:hover{background:#fff}
+.pill.lg{height:50px;padding:0 24px;font-size:16px}
+
+/* 히어로 */
+.hero{padding:72px 0 40px}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--mute)}
+.eyebrow b{color:var(--ink);font-weight:700;letter-spacing:.06em}
+.eyebrow i{width:1px;height:14px;background:#cfcdc6}
+.hero-top{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:end}
+h1{font-size:clamp(44px,6vw,84px);line-height:1.08;font-weight:600;letter-spacing:-.045em}
+.hero-side{font-size:18px;line-height:1.6;color:var(--mute);padding-bottom:10px}
+.hero-side b{color:var(--ink);font-weight:600}
+.btns{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .9s var(--soft),transform .9s var(--soft)}
+.reveal.in{opacity:1;transform:none}
+
+/* 앱 창 */
+.win{margin-top:56px;background:#fff;border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.10),0 0 0 .5px rgba(0,0,0,.06);display:grid;grid-template-columns:300px 1fr;height:560px;overflow:hidden}
+.side{border-right:1px solid #efeee9;padding:14px 14px 0;display:flex;flex-direction:column}
+.side .tb{display:flex;align-items:center;gap:8px;height:30px}
+.dots{display:flex;gap:7px}.dots i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.side .tb .ic{margin-left:auto;display:flex;gap:6px}
+.side .tb .ic span{width:30px;height:30px;border-radius:50%;border:1px solid #e6e4de;display:flex;align-items:center;justify-content:center;font-size:15px;color:#555}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
+.tile{border-radius:14px;padding:10px 4px 8px;text-align:center;font-size:12px;color:var(--ink2);cursor:pointer;transition:background .2s}
+.tile.on,.tile:hover{background:#f1f0ec}
+.tile .hb{width:58px;height:58px;margin:0 auto 6px;display:block}
+.blist{margin-top:10px;display:flex;flex-direction:column;gap:2px}
+.bi{display:flex;gap:10px;align-items:center;padding:8px 6px;border-radius:12px;transition:background .2s}
+.bi:hover{background:#f6f5f2}
+.bi .hb{width:38px;height:38px}
+.bi b{display:block;font-size:14px;font-weight:600}
+.bi span.t{display:block;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.chat{display:flex;flex-direction:column;min-width:0}
+.chat .ch{display:flex;justify-content:center;padding:14px 0 6px}
+.chip{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px 0 6px;border-radius:999px;border:1px solid #ecebe6;font-size:14px;font-weight:600;background:#fff}
+.chip .hb{width:22px;height:22px}
+.chat .day{text-align:center;font-size:12px;color:var(--mute);margin:4px 0 8px}
+.msgs{flex:1;overflow:hidden;padding:0 26px 22px;display:flex;flex-direction:column;gap:10px;justify-content:flex-end}
+.m{max-width:72%;font-size:14.5px;line-height:1.55;padding:9px 13px;border-radius:18px;background:#f1f0ec;align-self:flex-start;animation:land .36s var(--land) both}
+.m.me{align-self:flex-end;background:var(--ink);color:#fff}
+.m b{font-weight:700}
+.m .tag{color:#3a6fd8}
+.m.ck div{display:flex;gap:6px}
+.m.card{padding:12px;display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #ecebe6;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.m.card img{width:46px;height:46px;border-radius:12px;object-fit:cover}
+.m.card small{display:block;font-size:12px;color:var(--mute)}
+.m.card .go{margin-left:6px;height:32px;padding:0 14px;border-radius:999px;background:var(--brand);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;white-space:nowrap}
+.typing{display:inline-flex;gap:4px;padding:12px 14px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9aa09c;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@keyframes land{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+.chat .in{margin:0 22px 18px;height:46px;border-radius:999px;border:1px solid #e6e4de;display:flex;align-items:center;padding:0 8px 0 18px;color:var(--mute);font-size:14px}
+.chat .in span{margin-left:auto;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+
+/* 섹션 공통 */
+.sec{padding:140px 0 0}
+.sec-top{display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:start}
+h2{font-size:clamp(36px,4.4vw,60px);line-height:1.1;font-weight:600;letter-spacing:-.04em}
+.lead{font-size:18px;line-height:1.65;color:var(--mute)}
+.lead b{color:var(--ink);font-weight:600}
+
+/* 친구들 줄 */
+.row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:70px;padding-bottom:60px}
+.rb{width:12%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.rb .lift{width:100%;transform:translateY(80px);opacity:0;transition:transform 1s var(--pop),opacity .6s}
+.row.in .rb .lift{transform:translateY(var(--y,0));opacity:1}
+.rb .hb{width:100%;height:auto;aspect-ratio:1;display:block}
+.rb .nm{position:relative;z-index:2;font-size:15px;font-weight:600;color:var(--ink2);white-space:nowrap;padding:4px 12px;border-radius:999px;background:var(--bg);opacity:0;transform:translateY(calc(var(--y,0px) + 10px));transition:opacity .6s var(--soft),transform 1s var(--pop),background .2s,color .2s}
+.row.in .rb .nm{opacity:1;transform:translateY(var(--y,0px))}
+.rb:hover .nm{background:var(--ink);color:#fff}
+
+/* 기능 카드 */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.fc{background:var(--card);border-radius:26px;padding:26px 26px 0;min-height:430px;display:flex;flex-direction:column;overflow:hidden;position:relative;transition:transform .4s var(--soft)}
+.fc:hover{transform:translateY(-4px)}
+.fc .t{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.fc h3{font-size:22px;font-weight:600;letter-spacing:-.03em}
+.fc .t .hb{width:46px;height:46px;margin-top:-4px}
+.fc p{font-size:15px;line-height:1.55;color:var(--ink2);margin-top:8px;max-width:290px}
+.fc .ui{margin-top:auto;padding-top:22px}
+.mini{background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.06);padding:14px;font-size:13px;margin:0 -6px -14px 18px;transform:translateY(10px);transition:transform .5s var(--soft)}
+.fc:hover .mini{transform:translateY(0)}
+.mini .lb{font-size:11.5px;color:var(--mute);margin-bottom:8px}
+.ch2{display:flex;flex-direction:column;gap:6px}
+.ch2 div{border:1px solid #ecebe6;border-radius:12px;padding:9px 11px;display:flex;gap:8px;align-items:center}
+.ch2 div.on{border-color:var(--silla);background:#fff8e1}
+.ch2 em{font-style:normal;width:20px;height:20px;border-radius:50%;background:#f1f0ec;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.ch2 .on em{background:var(--silla);color:#3b2a00}
+.img{border-radius:12px;overflow:hidden;height:120px;margin-bottom:10px}
+.img img{width:100%;height:100%;object-fit:cover;display:block}
+.bar{height:8px;border-radius:99px;background:#efeee9;overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--silla);width:0;transition:width 1.4s var(--soft)}
+.in .bar i{width:var(--w)}
+.kv{display:flex;justify-content:space-between;font-size:13px}
+.kv b{font-size:20px;font-weight:700}
+.teams div{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #f1f0ec}
+.teams div:last-child{border:0}
+.teams i{width:10px;height:10px;border-radius:50%}
+.teams b{margin-left:auto;font-weight:700}
+.teams .me{background:#fff8e1;border-radius:10px;padding:7px 8px;margin:0 -8px}
+.ref{border:1px solid #ecebe6;border-radius:12px;padding:10px 12px;line-height:1.7;color:var(--ink2);min-height:90px}
+.ref u{text-decoration:none;border-bottom:2px solid var(--gaya);color:var(--ink);font-weight:600}
+.caret{display:inline-block;width:2px;height:15px;background:var(--ink);vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.foot-chip{display:inline-flex;align-items:center;gap:6px;margin:16px 0 20px;height:30px;padding:0 12px;border-radius:999px;background:#f6f5f1;font-size:12.5px;color:var(--ink2)}
+.foot-chip i{width:7px;height:7px;border-radius:50%;background:var(--gaya)}
+.fc .go2{position:absolute;inset:0;z-index:2}
+
+/* 교사 */
+.teach{margin-top:140px;background:var(--brand2);color:#fff;border-radius:32px;padding:64px 56px;display:grid;grid-template-columns:1fr 1.1fr;gap:48px;overflow:hidden;position:relative}
+.teach h2{color:#fff}
+.teach .lead{color:rgba(255,255,255,.7);margin-top:18px}
+.teach .lead b{color:#fff}
+.teach .pill{margin-top:28px;background:#fff;color:var(--brand2)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.st{background:rgba(255,255,255,.08);border-radius:20px;padding:20px}
+.st small{font-size:13px;color:rgba(255,255,255,.65)}
+.st b{display:block;font-size:40px;font-weight:700;letter-spacing:-.03em;margin-top:6px}
+.st b span{font-size:18px;color:rgba(255,255,255,.65);margin-left:2px}
+.st .bar{background:rgba(255,255,255,.15);margin:10px 0 0}
+.st .bar i{background:var(--accent)}
+
+/* 시작 */
+.cta{padding:150px 0 0;text-align:center}
+.cta h2{max-width:760px;margin:0 auto}
+.cta .btns{justify-content:center}
+.peek{position:relative;height:150px;margin-top:70px;overflow:hidden}
+.peek .hb{position:absolute;bottom:-46px;width:130px;height:130px;transition:bottom .6s var(--pop)}
+.peek .hb:hover{bottom:-4px!important}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+footer img{height:18px;opacity:.7}
+footer a{text-decoration:underline;text-underline-offset:3px}
+footer .r{margin-left:auto}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.rb .lift,.rb .nm{opacity:1;transform:translateY(var(--y,0px))}}
+@media (max-width:900px){
+  .hd nav{display:none}.hd .r > a:not(.pill){display:none}.hd{padding:0 16px}.hd .r .pill{height:36px;padding:0 14px;font-size:14px}.hero-top,.sec-top,.teach{grid-template-columns:1fr}.win{grid-template-columns:1fr;height:auto}.side{display:none}.msgs{min-height:420px}
+  .grid{grid-template-columns:1fr}.row{flex-wrap:wrap;gap:20px;justify-content:center}.rb{width:26%}.teach{padding:40px 28px}
+}
+
+/* ---------- 글자: 스토리보드와 같게 (2026-12) ----------
+   스토리보드(pptx)는 Pretendard Regular 400 · SemiBold 600 · ExtraBold 800, 자간 0을 쓴다. */
+body,body *{letter-spacing:0!important}
+h1,h2,.h1,.hm-h1,.hm-h2,.td-h1,.lg-h1,.td-lx h2,.dbody h2,.hero-top h1,.sec-top h2,.teach h2,.cta h2{font-weight:800!important;line-height:1.2!important}
+h3,.hm-t h3,.fc h3,.td-step b,.st b,.kpi b{font-weight:800}
+b,strong,.btn,.pill,.hd nav a.on,.tabs button,.lg-tabs a{font-weight:600}
+</style>
 </head>
 <body>
-  <header class="top">
-    <img src="assets/logo.png" alt="Historia">
-    <span>중학교 3학년 역사② · 삼국 시대 원격 학습</span>
-    <span class="r">어떤 화면으로 들어갈까요?</span>
-  </header>
 
-  <main class="split">
-    <a class="side s" href="prototype/index.html#H-01" aria-label="학생용으로 시작하기">
-      <img src="assets/hero-poster.jpg" alt="">
-      <span class="kick">학생용 · Student</span>
-      <h1><b>Historia</b><br>시간 여행 시작하기</h1>
-      <p>역사 인물과 대화하고, 지도를 넓히고, 팀과 함께 삼국 통일의 순간을 지켜 내요.</p>
-      <ul><li>대화형 스토리</li><li>땅따먹기</li><li>팀 대항 보드게임</li><li>역사도감</li><li>게시판</li></ul>
-      <span class="go">학생으로 시작하기 →</span>
-    </a>
-    <a class="side t" href="prototype/index.html#T-01" aria-label="교사용으로 시작하기">
-      <img src="prototype/assets/img/palace.jpg" alt="">
-      <span class="kick">교사용 · Teacher</span>
-      <h1><b>Historia</b><br>수업 관리하기</h1>
-      <p>학급의 차시별 진도와 퀴즈 결과를 확인하고, 자기성찰에 서술형 피드백을 남겨요.</p>
-      <ul><li>학습 통계</li><li>학생별 현황</li><li>자기성찰 피드백</li><li>게시판 관리</li></ul>
-      <span class="go">교사로 시작하기 →</span>
-    </a>
-  </main>
+<header class="hd" id="hd">
+  <a class="logo" href="#top"><img src="assets/logo.png" alt="Historia"></a>
+  <nav><a href="#friends">역사 친구들</a><a href="#feat">학습 활동</a><a href="#teach">교사용</a></nav>
+  <div class="r"><a href="prototype/index.html#H-00?role=t">교사로 들어가기</a><a class="pill dark" href="prototype/index.html#H-00">학생으로 시작하기</a></div>
+</header>
 
-  <footer class="foot">
-    <span>Historia · 원격교육론 팀 프로젝트 프로토타입</span>
-    <a href="landing.html">광개토대왕 스크롤 영상 소개 보기</a>
-  </footer>
+<main id="top">
+  <!-- 히어로 -->
+  <section class="hero"><div class="wrap">
+    <div class="hero-top">
+      <h1 class="reveal">역사 속 친구들과<br>삼국을 직접 겪어요.</h1>
+      <p class="hero-side reveal"><b>읽고 외우는 역사 대신,</b> 인물과 대화하고 지도를 넓히고 팀과 겨루며 삼국 통일의 과정을 스스로 정리해요.</p>
+    </div>
+    <div class="btns reveal"><a class="pill dark lg" href="prototype/index.html#H-00">학생으로 시작하기</a><a class="pill line lg" href="prototype/index.html#H-00?role=t">교사용 둘러보기</a></div>
+
+    <div class="win reveal">
+      <aside class="side">
+        <div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="ic"><span>⌕</span><span>＋</span></div></div>
+        <div class="tiles">
+          <div class="tile on" data-name="시간 안내인"><span data-buddy="guide"></span>시간 안내인</div>
+          <div class="tile" data-name="고구려 친구"><span data-buddy="gogu"></span>고구려</div>
+          <div class="tile" data-name="신라 친구"><span data-buddy="silla"></span>신라</div>
+        </div>
+        <div class="blist">
+          <div class="bi"><span data-buddy="baek"></span><div><b>백제</b><span class="t">황산벌 이야기가 준비됐어요</span></div></div>
+          <div class="bi"><span data-buddy="gaya"></span><div><b>가야</b><span class="t">자기성찰 한 줄, 같이 써 볼까요?</span></div></div>
+          <div class="bi"><span data-buddy="dex"></span><div><b>도감</b><span class="t">새 유물 카드 2장이 들어왔어요</span></div></div>
+          <div class="bi"><span data-buddy="board"></span><div><b>게시판</b><span class="t">바람 님이 인생네컷을 올렸어요</span></div></div>
+        </div>
+      </aside>
+      <div class="chat">
+        <div class="ch"><span class="chip" id="chip"><span data-buddy="guide" id="chipBot"></span><span id="chipName">시간 안내인</span></span></div>
+        <div class="day">6차시 · 실시간 쌍방향 수업</div>
+        <div class="msgs" id="msgs"></div>
+        <div class="in">시간 안내인에게 물어보기…<span>↑</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- 친구들 -->
+  <section class="sec" id="friends"><div class="wrap">
+    <div class="sec-top">
+      <h2 class="reveal">역사 친구들과<br>함께 배워요.</h2>
+      <p class="lead reveal"><b>나라마다, 활동마다 친구가 있어요.</b> 내가 고른 나라의 친구가 이야기를 이끌고, 도감과 게시판 친구가 배운 것을 모아 줘요. 마우스를 움직이거나 눌러 보세요.</p>
+    </div>
+    <div class="row" id="row">
+      <div class="rb" style="--y:-10px"><div class="lift"><span data-buddy="guide"></span></div><span class="nm">시간 안내인</span></div>
+      <div class="rb" style="--y:24px"><div class="lift" style="transition-delay:.05s"><span data-buddy="gogu"></span></div><span class="nm">고구려</span></div>
+      <div class="rb" style="--y:-4px"><div class="lift" style="transition-delay:.1s"><span data-buddy="baek"></span></div><span class="nm">백제</span></div>
+      <div class="rb" style="--y:30px"><div class="lift" style="transition-delay:.15s"><span data-buddy="silla"></span></div><span class="nm">신라</span></div>
+      <div class="rb" style="--y:2px"><div class="lift" style="transition-delay:.2s"><span data-buddy="gaya"></span></div><span class="nm">가야</span></div>
+      <div class="rb" style="--y:36px"><div class="lift" style="transition-delay:.25s"><span data-buddy="dex"></span></div><span class="nm">도감</span></div>
+      <div class="rb" style="--y:8px"><div class="lift" style="transition-delay:.3s"><span data-buddy="board"></span></div><span class="nm">게시판</span></div>
+    </div>
+  </div></section>
+
+  <!-- 기능 -->
+  <section class="sec" id="feat"><div class="wrap">
+    <div class="sec-top">
+      <h2 class="reveal">한 차시,<br>네 가지 활동.</h2>
+      <p class="lead reveal"><b>6차시 수업은 60분이에요.</b> 대화형 스토리 10분, 땅따먹기 5분, 팀 대항 보드게임 40분, 자기성찰 5분으로 이어져요.</p>
+    </div>
+    <div class="grid">
+      <div class="fc reveal"><a class="go2" href="prototype/index.html#L-01" aria-label="대화형 스토리 열기"></a><div class="t"><h3>대화형 스토리</h3><span data-buddy="silla"></span></div>
+        <p>인물과 대화하며 선택지를 골라요. 실제 역사와 다른 선택을 하면 시간 안내인이 다시 알려 줘요.</p>
+        <div class="ui"><div class="mini"><div class="img"><img src="prototype/assets/img/palace.jpg" alt=""></div><div class="lb">648년 · 김춘추</div><div class="ch2"><div class="on"><em>1</em>당으로 건너가 동맹을 맺는다</div><div><em>2</em>다른 나라의 도움 없이 혼자 싸운다</div></div></div></div></div>
+      <div class="fc reveal"><a class="go2" href="prototype/index.html#M-01" aria-label="땅따먹기 열기"></a><div class="t"><h3>땅따먹기</h3><span data-buddy="gogu"></span></div>
+        <p>퀴즈를 맞힐 때마다 내 나라의 땅이 넓어져요. 통일 관문을 정복하면 인생네컷도 받아요.</p>
+        <div class="ui"><div class="mini"><div class="lb">내 나라 · 신라</div><div class="kv"><span>정복한 지역</span><b>21 / 24</b></div><div class="bar"><i style="--w:87%"></i></div><div class="kv"><span>정답률(첫 시도)</span><b>85%</b></div><div class="bar"><i style="--w:85%;background:var(--accent)"></i></div><span class="foot-chip"><i></i>남은 통일 관문 · 황산벌 · 사비 · 기벌포</span></div></div></div>
+      <div class="fc reveal"><a class="go2" href="prototype/index.html#B-01" aria-label="보드게임 열기"></a><div class="t"><h3>팀 대항 보드게임</h3><span data-buddy="baek"></span></div>
+        <p>실시간 쌍방향 수업이 시작되면 열려요. 팀과 함께 말판을 돌며 문제를 풀어요.</p>
+        <div class="ui"><div class="mini"><div class="lb">실시간 순위</div><div class="teams"><div class="me"><i style="background:#e5484d"></i>2팀 (우리 팀)<b>980냥</b></div><div><i style="background:#2b3a67"></i>1팀<b>870냥</b></div><div><i style="background:#12a594"></i>3팀<b>870냥</b></div><div><i style="background:#8b5cf6"></i>4팀<b>700냥</b></div></div></div></div></div>
+      <div class="fc reveal"><a class="go2" href="prototype/index.html#D-02" aria-label="역사도감 열기"></a><div class="t"><h3>역사도감</h3><span data-buddy="dex"></span></div>
+        <p>이야기에서 만난 인물·사건·유물이 도감에 모여요.</p>
+        <div class="ui"><div class="mini"><div class="img" style="height:150px;background:#f3ede0"><img src="prototype/assets/img/stele.jpg" alt="" style="object-fit:contain"></div><div class="lb">유물·유적 · 414년</div><b style="font-size:15px">광개토대왕릉비</b></div></div></div>
+      <div class="fc reveal"><a class="go2" href="prototype/index.html#P-01" aria-label="게시판 열기"></a><div class="t"><h3>게시판 · 인생네컷</h3><span data-buddy="board"></span></div>
+        <p>모은 인생네컷과 스토리 장면을 꾸며 반 친구들과 나눠요.</p>
+        <div class="ui"><div class="mini"><div class="img" style="height:160px"><img src="prototype/assets/img/cut2.jpg" alt="" style="object-position:center 25%"></div><div class="lb">하늘 · 방금 전</div>문무왕이랑 기벌포에서 한 컷!</div></div></div>
+      <div class="fc reveal"><a class="go2" href="prototype/index.html#R-01" aria-label="자기성찰 열기"></a><div class="t"><h3>자기성찰</h3><span data-buddy="gaya"></span></div>
+        <p>틀린 문제를 다시 보고, 오늘 이해한 점과 다시 볼 점을 한두 줄로 정리해요.</p>
+        <div class="ui"><div class="mini"><div class="lb">한두 줄 성찰</div><div class="ref" id="ref"></div><span class="foot-chip"><i></i>제출하면 선생님이 피드백을 남겨요</span></div></div></div>
+    </div>
+  </div></section>
+
+  <!-- 교사 -->
+  <section class="wrap" id="teach">
+    <div class="teach reveal">
+      <div>
+        <div class="eyebrow" style="color:rgba(255,255,255,.6)"><b style="color:#fff">교사용</b><i style="background:rgba(255,255,255,.3)"></i>3학년 2반 · 24명</div>
+        <h2 style="margin-top:20px">선생님은<br>진도와 피드백만.</h2>
+        <p class="lead"><b>학생이 어디까지 했는지, 무엇을 자주 틀리는지</b> 한눈에 보고 자기성찰에 서술형 피드백을 남겨요.</p>
+        <a class="pill lg" href="prototype/index.html#H-00?role=t">교사로 시작하기</a>
+      </div>
+      <div class="stats">
+        <div class="st"><small>평균 진행률</small><b>86<span>%</span></b><div class="bar"><i style="--w:86%"></i></div></div>
+        <div class="st"><small>정시 제출률</small><b>81<span>%</span></b><div class="bar"><i style="--w:81%"></i></div></div>
+        <div class="st"><small>평균 정답률(첫 시도)</small><b>78<span>%</span></b><div class="bar"><i style="--w:78%"></i></div></div>
+        <div class="st"><small>하위목표 모두 달성</small><b>17<span>/24명</span></b><div class="bar"><i style="--w:71%"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 시작 -->
+  <section class="cta" id="start"><div class="wrap">
+    <h2 class="reveal">오늘의 시간 여행,<br>지금 시작해요.</h2>
+    <div class="btns reveal"><a class="pill dark lg" href="prototype/index.html#H-00">학생으로 시작하기</a><a class="pill line lg" href="prototype/index.html#H-00?role=t">교사로 시작하기</a></div>
+    <div class="peek">
+      <span data-buddy="gogu" style="left:14%;bottom:-28px"></span>
+      <span data-buddy="baek" style="left:30%;bottom:-24px"></span>
+      <span data-buddy="guide" style="left:44%;bottom:-30px;width:150px;height:150px"></span>
+      <span data-buddy="silla" style="left:60%;bottom:-18px"></span>
+      <span data-buddy="gaya" style="left:75%;bottom:-26px"></span>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><img src="assets/logo.png" alt="Historia"><span>중학교 3학년 역사② 삼국 시대 원격 학습 · 원격교육론 팀 프로젝트 프로토타입</span><span class="r">캐릭터에 마우스를 올리거나 눌러 보세요</span></div></footer>
+
+<script src="prototype/buddies.js?v=1202-icon"></script>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  addEventListener('scroll', () => $('#hd').classList.toggle('sc', scrollY > 8), { passive: true });
+
+  /* 스크롤 등장 */
+  const io = new IntersectionObserver((es) => es.forEach((en) => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in');
+    if (en.target.id === 'row') { setTimeout(() => Buddies.cheer(en.target), 380); setTimeout(() => en.target.classList.add('named'), 1400); }
+    io.unobserve(en.target);
+  }), { threshold: .18 });
+  $$('.reveal, #row').forEach((el) => io.observe(el));
+  $$('.hero .reveal').forEach((el, i) => { el.style.transitionDelay = i * .08 + 's'; });
+
+  /* 채팅 데모: 메시지가 하나씩 내려앉아요 */
+  const SCRIPT = [
+    ['g', '하늘 님, 오늘은 <b>6차시</b>예요! 삼국 통일의 과정을 정리하는 날이에요.'],
+    ['me', '좋아요! 어디부터 하면 돼요?'],
+    ['g', '먼저 대화형 스토리로 <b>648년</b>의 김춘추를 만나 봐요. 당과 동맹을 맺으러 가는 장면이에요.'],
+    ['ck', '<div>✓ <b>대화형 스토리</b> 10분</div><div>✓ <b>땅따먹기</b> 5분</div><div>✓ <b>팀 대항 보드게임</b> 40분 (실시간)</div><div>✓ <b>자기성찰</b> 5분</div>'],
+    ['card', '<img src="prototype/assets/img/kimchunchu.jpg" alt=""><div><small>신라편 · 대화형 스토리</small><b>김춘추가 기다리고 있어요</b></div><a class="go" href="prototype/index.html#L-01">이야기 시작 →</a>'],
+    ['me', '보드게임은 <span class="tag">@2팀</span>이랑 같이 하는 거죠?'],
+    ['g', '맞아요. 실시간 수업이 시작되면 열리고, 팀이 함께 말판을 돌려요. 그 전에 스토리부터 끝내 둬요!'],
+  ];
+  const box = $('#msgs'); let si = 0;
+  const step = () => {
+    if (si >= SCRIPT.length) { setTimeout(() => { box.innerHTML = ''; si = 0; step(); }, 4200); return; }
+    const [who, html] = SCRIPT[si++];
+    const put = () => {
+      const d = document.createElement('div');
+      d.className = 'm ' + (who === 'me' ? 'me' : who === 'ck' ? 'ck' : who === 'card' ? 'card' : '');
+      d.innerHTML = html; box.appendChild(d);
+      while (box.scrollHeight > box.clientHeight && box.children.length > 1) box.removeChild(box.firstChild);
+      if (who !== 'me') Buddies.cheer($('#chipBot'));
+      setTimeout(step, who === 'me' ? 900 : 1500);
+    };
+    if (who !== 'me') { const t = document.createElement('div'); t.className = 'm typing'; t.innerHTML = '<i></i><i></i><i></i>'; box.appendChild(t); setTimeout(() => { t.remove(); put(); }, 900); }
+    else put();
+  };
+  setTimeout(step, 900);
+
+  /* 사이드바에서 친구를 고르면 위쪽 이름표가 바뀌어요 */
+  $$('.tile').forEach((t) => t.addEventListener('click', () => {
+    $$('.tile').forEach((x) => x.classList.toggle('on', x === t));
+    const k = t.querySelector('[data-buddy]').dataset.buddy;
+    const chip = $('#chip'); chip.querySelector('[data-buddy]').remove();
+    const nb = document.createElement('span'); nb.dataset.buddy = k; nb.id = 'chipBot'; chip.prepend(nb);
+    $('#chipName').textContent = t.dataset.name;
+    setTimeout(() => Buddies.cheer(nb), 30);
+  }));
+
+  /* 자기성찰 타이핑 */
+  const REF = '나는 <u>나당 동맹부터 삼국 통일까지의 순서</u>를 잘 이해했다. 나는 <u>근초고왕과 장수왕의 업적</u>을 다시 확인해야겠다.';
+  const ref = $('#ref');
+  const typeRef = () => {
+    const plain = REF.replace(/<[^>]+>/g, ''); let n = 0;
+    const go = () => { n++; let c = 0, out = '', inTag = false;
+      for (const ch of REF) { if (ch === '<') inTag = true; if (inTag) { out += ch; if (ch === '>') inTag = false; continue; } if (c >= n) break; out += ch; c++; }
+      if ((out.match(/<u>/g) || []).length > (out.match(/<\/u>/g) || []).length) out += '</u>';
+      ref.innerHTML = out + '<span class="caret"></span>';
+      if (n < plain.length) setTimeout(go, 55); else setTimeout(typeRef, 3500);
+    }; go();
+  };
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { typeRef(); o.disconnect(); } }).observe(ref);
+})();
+</script>
 </body>
 </html>
