@@ -75,6 +75,10 @@ const ICONS = {
   peace: '<path d="M9 13V5.5a1.2 1.2 0 0 1 2.4 0V12M11.4 12l1.8-6.5a1.2 1.2 0 0 1 2.3.6L13.8 13M9 13c-1-.6-2.5-.3-2.5 1.2 0 3.6 2.4 6.3 5.5 6.3 3 0 5-2.3 5-5.3v-2.4"/>',
   cheer: '<circle cx="12" cy="6" r="2.2"/><path d="M5 4.5l4 6h6l4-6M9 10.5v4l-1.5 6M15 10.5v4l1.5 6"/>',
   salute: '<circle cx="11" cy="6.5" r="2.3"/><path d="M8 20.5v-6.5a3 3 0 0 1 6 0v6.5M14 12l3.5-5.5-2.5-1"/>',
+  igheart: '<path d="M12 20C12 20 3 14.6 3 8.8 3 6.1 5.1 4 7.7 4c1.8 0 3.4 1 4.3 2.5C12.9 5 14.5 4 16.3 4 18.9 4 21 6.1 21 8.8 21 14.6 12 20 12 20z"/>',
+  igchat: '<path d="M4.2 4h15.6c.7 0 1.2.5 1.2 1.2v10.6c0 .7-.5 1.2-1.2 1.2H11l-4 3v-3H4.2C3.5 17 3 16.5 3 15.8V5.2C3 4.5 3.5 4 4.2 4z"/>',
+  igsend: '<path d="M21 4 10.6 13.4M21 4l-5.8 16-4.6-6.6L3 9.6z"/>',
+  igbm: '<path d="M6.5 4h11v16L12 15.6 6.5 20z"/>',
   send: '<path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/>',
   bookmark: '<path d="M6.5 3.5h11v17L12 16l-5.5 4.5z"/>',
   more: '<circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/>',
@@ -133,35 +137,41 @@ const S = {};
 S['H-00'] = {
   html: () => {
     const t = qp('role') === 't';
-    return `<header class="hd lg-hd"><a class="logo" href="../index.html"><img src="${IMG}logo.png" alt="Historia"></a><nav></nav><div class="right"><a class="mode" href="../index.html">처음 화면으로</a></div></header>
-  <div class="lg">
-    <section class="lg-l">
-      <h1 class="lg-h1 a-up">${t ? '선생님,<br>다시 오셨네요.' : '다시 만나서<br>반가워요.'}</h1>
-      <p class="lg-sub a-up d1">${t ? '학급의 진도와 자기성찰을 확인하러 가요.' : '로그인하면 지난 차시에 이어서 시간 여행을 계속할 수 있어요.'}</p>
-      <div class="lg-crew a-up d2" id="lgCrew">${[['gogu', 0], ['baek', 22], ['guide', 0], ['silla', 26], ['gaya', 6]].map(([k, y]) => `<div style="--y:${y}px">${bud(k, '', k === 'guide' ? 'style="width:118px;height:118px"' : '')}</div>`).join('')}</div>
-    </section>
-    <section class="lg-card a-up d1">
-      <div class="lg-tabs" role="tablist"><a class="${t ? '' : 'on'}" href="#H-00" role="tab">학생</a><a class="${t ? 'on' : ''}" href="#H-00?role=t" role="tab">교사</a></div>
-      <form id="lgForm" autocomplete="off">
-        <label class="lg-f"><span>${t ? '교사 아이디' : '학번 또는 아이디'}</span><input id="lgId" placeholder="${t ? '예: teacher01' : '예: 30215'}"></label>
-        <label class="lg-f"><span>비밀번호</span><input id="lgPw" type="password" placeholder="비밀번호를 입력해 주세요"></label>
-        <label class="lg-keep"><input type="checkbox"> 로그인 상태 유지</label>
-        <button class="btn lg-go" type="submit">로그인</button>
-      </form>
-      <div class="lg-or"><span>또는</span></div>
-      ${t ? `<a class="btn line lg-alt" href="#T-01">학급 코드로 들어가기</a>` : `<a class="btn line lg-alt" href="#A-01">처음이에요 · 0차시 아바타 만들기</a>`}
-      <div class="lg-note">${say('guide', '시간 안내인', '문구추천좀 해주세요')}</div>
-      <p class="lg-demo">프로토타입이라 그냥 로그인 누르면 됨</p>
-    </section>
+    const ne = '<svg class="ne" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg>';
+    return `<header class="hd lg-hd"><a class="logo" href="../index.html"><img src="${IMG}logo.png" alt="Historia"></a><nav></nav><div class="right"><a class="homel" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 3.8l8.5 7.2"/><path d="M5.8 9.2V20h12.4V9.2"/><path d="M10 20v-5.2h4V20"/></svg>처음 화면으로</a></div></header>
+  <div class="lg2">
+    <div class="lg2-crew a-up" id="lgCrew">${['gogu', 'baek', 'guide', 'silla', 'gaya'].map((k) => bud(k)).join('')}</div>
+    <h1 class="lg2-h a-up d1">${t ? '선생님, 히스토리아에<br>로그인하세요' : '히스토리아에 로그인하세요'}</h1>
+    <div class="lg2-role a-up d1" role="tablist"><a class="${t ? '' : 'on'}" href="#H-00" role="tab">학생</a><a class="${t ? 'on' : ''}" href="#H-00?role=t" role="tab">교사</a></div>
+    <form id="lgForm" class="lg2-form a-up d2" autocomplete="off">
+      <div class="lg2-box" id="lgBox">
+        <label class="lg2-f"><input id="lgId" placeholder=" "><span>${t ? '교사 아이디' : '학번 또는 아이디'}</span></label>
+        <label class="lg2-f pw"><input id="lgPw" type="password" placeholder=" " tabindex="-1"><span>비밀번호</span></label>
+        <button class="lg2-go" type="submit" aria-label="로그인"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 7l5 5-5 5"/></svg></button>
+      </div>
+      <label class="lg2-keep"><input type="checkbox"> 로그인 상태 유지</label>
+    </form>
+    <div class="lg2-links a-up d3">
+      <a href="#H-00${t ? '?role=t' : ''}">비밀번호를 잊으셨나요? ${ne}</a>
+      ${t ? `<p>학급 코드가 있나요? <a href="#T-01">학급 코드로 들어가기 ${ne}</a></p>` : `<p>처음이에요? <a href="#A-01">0차시 아바타 만들기 ${ne}</a></p>`}
+    </div>
+    <div class="lg2-note a-up d4">${say('guide', '시간 안내인', '시간여행을 시작해볼까~?')}</div>
   </div>`;
   },
   init() {
     const t = qp('role') === 't';
-    $('#lgForm').addEventListener('submit', (e) => { e.preventDefault(); if (window.Buddies) Buddies.cheer($('#lgCrew'), 70); setTimeout(() => { location.hash = t ? 'T-01' : 'H-02'; }, CAP ? 0 : 650); });
-    const shy = (on) => $$('.lg [data-buddy]').forEach((el) => { el.dataset.mood = on ? 'happy' : ''; });
+    const box = $('#lgBox');
+    $('#lgForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!box.classList.contains('step2')) { box.classList.add('step2'); $('#lgPw').tabIndex = 0; setTimeout(() => $('#lgPw').focus(), CAP ? 0 : 260); return; }
+      if (window.Buddies) Buddies.cheer($('#lgCrew'), 70);
+      setTimeout(() => { location.hash = t ? 'T-01' : 'H-02'; }, CAP ? 0 : 650);
+    });
+    const shy = (on) => $$('#lgCrew [data-buddy]').forEach((el) => { el.dataset.mood = on ? 'happy' : ''; });
     $('#lgPw').addEventListener('focus', () => shy(true));
     $('#lgPw').addEventListener('blur', () => shy(false));
     $('#lgId').addEventListener('input', () => { const els = $$('#lgCrew [data-buddy]'); if (window.Buddies && Math.random() < .35) Buddies.cheer(els[Math.floor(Math.random() * els.length)]); });
+    if (qp('step') === '2') box.classList.add('step2');
   }
 };
 
@@ -199,7 +209,7 @@ S['H-01'] = {
       <h1 class="hm-h1 hm-rv">역사 친구들과<br>삼국 시대로 떠나요.</h1>
       <p class="hm-side hm-rv"><b>읽고 외우는 역사 대신,</b> 인물과 대화하고 지도를 넓히고 팀과 겨루며 삼국 통일의 과정을 스스로 정리해요.</p>
     </div>
-    <div class="hm-btns hm-rv"><a class="btn" href="#H-00">로그인하고 시작하기 →</a><a class="btn line" href="#A-01">0차시 · 내 아바타 만들기</a></div>
+    <div class="hm-btns hm-rv"><a class="btn" href="#H-00">로그인하고 시작하기</a><a class="btn line" href="#A-01">0차시 · 내 아바타 만들기</a></div>
     <div class="hm-win hm-rv">
       <aside class="hm-sb">
         <div class="hm-tb"><div class="hm-dots"><i></i><i></i><i></i></div><div class="hm-ic"><span>⌕</span><span>＋</span></div></div>
@@ -224,7 +234,7 @@ S['H-01'] = {
   </section>
   <section class="hm-cta">
     <h2 class="hm-h2 hm-rv">오늘의 시간 여행,<br>지금 시작해요.</h2>
-    <div class="hm-btns hm-rv" style="justify-content:center"><a class="btn" href="#H-00">로그인하고 시작하기 →</a><a class="btn line" href="#A-01">0차시 · 내 아바타 만들기</a></div>
+    <div class="hm-btns hm-rv" style="justify-content:center"><a class="btn" href="#H-00">로그인하고 시작하기</a><a class="btn line" href="#A-01">0차시 · 내 아바타 만들기</a></div>
     <div class="hm-peek">${[['gogu', 14, -28], ['baek', 30, -24], ['guide', 44, -30], ['silla', 60, -18], ['gaya', 75, -26]].map(([k, l, b]) => bud(k, '', `style="left:${l}%;bottom:${b}px${k === 'guide' ? ';width:150px;height:150px' : ''}"`)).join('')}</div>
   </section>
   </div>`,
@@ -349,7 +359,7 @@ S['H-02'] = {
   <div class="lm">
     <aside class="lm-sb a-up">
       <div class="lm-me"><img src="${IMG}av_face.jpg" alt=""><div><b>하늘</b><span>3학년 2반 · 신라</span></div></div>
-      <div class="lm-prog"><div><span>전체 진행률</span><b>83%</b></div><div class="lm-bar"><i style="width:83%"></i></div></div>
+      <div class="lm-prog"><svg class="lm-clk" viewBox="0 0 100 100" aria-hidden="true"><circle class="face" cx="50" cy="50" r="47"/><g class="mins"><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(6 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(12 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(18 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(24 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(36 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(42 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(48 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(54 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(66 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(72 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(78 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(84 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(96 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(102 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(108 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(114 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(126 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(132 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(138 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(144 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(156 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(162 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(168 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(174 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(186 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(192 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(198 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(204 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(216 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(222 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(228 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(234 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(246 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(252 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(258 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(264 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(276 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(282 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(288 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(294 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(306 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(312 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(318 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(324 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(336 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(342 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(348 50 50)"/><line x1="50" y1="6" x2="50" y2="7.6" transform="rotate(354 50 50)"/></g><g class="ticks"><line x1="50" y1="5" x2="50" y2="11" class="maj" transform="rotate(0 50 50)"/><line x1="50" y1="6.5" x2="50" y2="9.5" class="" transform="rotate(30 50 50)"/><line x1="50" y1="6.5" x2="50" y2="9.5" class="" transform="rotate(60 50 50)"/><line x1="50" y1="5" x2="50" y2="11" class="maj" transform="rotate(90 50 50)"/><line x1="50" y1="6.5" x2="50" y2="9.5" class="" transform="rotate(120 50 50)"/><line x1="50" y1="6.5" x2="50" y2="9.5" class="" transform="rotate(150 50 50)"/><line x1="50" y1="5" x2="50" y2="11" class="maj" transform="rotate(180 50 50)"/><line x1="50" y1="6.5" x2="50" y2="9.5" class="" transform="rotate(210 50 50)"/><line x1="50" y1="6.5" x2="50" y2="9.5" class="" transform="rotate(240 50 50)"/><line x1="50" y1="5" x2="50" y2="11" class="maj" transform="rotate(270 50 50)"/><line x1="50" y1="6.5" x2="50" y2="9.5" class="" transform="rotate(300 50 50)"/><line x1="50" y1="6.5" x2="50" y2="9.5" class="" transform="rotate(330 50 50)"/></g><circle class="trk" cx="50" cy="50" r="38"/><circle class="arc" cx="50" cy="50" r="19" style="--c:119.38;--o:20.29" transform="rotate(-90 50 50)"/><g class="hand" style="--a:298.8deg"><line x1="50" y1="56" x2="50" y2="17"/></g><circle class="pin" cx="50" cy="50" r="3.2"/></svg><div class="lm-pt"><span>전체 진행률</span><b>83%</b><small>오늘 6차시만 남았어요</small></div></div>
       <div class="lm-h">나의 차시</div>
       <div class="lm-wk">${WEEKS.map(([n, t, d, st, c]) => `<div class="${c}"><small>${n} · ${d}</small><b>${t}</b><em>${st}</em></div>`).join('')}</div>
       <p class="lm-tip">주 1차시를 권장해요. 기간이 지나도 학습할 수 있고, 지각 제출로 기록돼요.</p>
@@ -368,12 +378,12 @@ S['H-02'] = {
       ${LM_TODAY.map(([n, t, m, k, h], i) => `<${h ? `a href="#${h}"` : 'div'} class="lm-row a-up d${i + 2} ${h ? 'open' : 'lock'}">
         <span class="lm-n">${n}</span>${bud(k, '', h ? 'data-mood="happy"' : '')}
         <div class="lm-tx"><b>${t}</b><small>${m}</small></div>
-        ${h ? '<span class="btn sm">시작하기</span>' : `<span class="lm-lock">${ic('lock')}잠김</span>`}
+        ${h ? '<span class="tl">시작하기</span>' : `<span class="lm-lock">${ic('lock')}잠김</span>`}
       </${h ? 'a' : 'div'}>`).join('')}
       </div>
       <div class="lm-sh a-up d4"><h2>언제든 볼 수 있어요</h2></div>
       <div class="lm-list">
-      ${LM_ANY.map(([t, m, k, h], i) => `<a href="#${h}" class="lm-row open a-up d${i + 4}">${bud(k)}<div class="lm-tx"><b>${t}</b><small>${m}</small></div><span class="lm-go">열기 →</span></a>`).join('')}
+      ${LM_ANY.map(([t, m, k, h], i) => `<a href="#${h}" class="lm-row open a-up d${i + 4}">${bud(k)}<div class="lm-tx"><b>${t}</b><small>${m}</small></div><span class="tl">열기</span></a>`).join('')}
       </div>
     </main>
   </div>${fab()}`
@@ -393,7 +403,7 @@ S['L-01'] = {
         <div class="ph" style="background-image:url(${IMG}${im}.jpg)"></div>
         <div class="bd"><span class="pill ${k}"><span class="dot"></span>${n}편</span><div class="st-h"><h3>${t}</h3>${bud({ goguryeo: 'gogu', baekje: 'baek', silla: 'silla' }[k])}</div><p class="muted" style="font-size:13px">${d}</p>
         <div class="meta"><span>시작 전</span><span>0%</span></div><div class="pb"><i style="width:0"></i></div>
-        <a class="btn ${k === 'silla' ? '' : 'ghost'}" href="#L-02">이야기 시작하기${k === 'silla' ? ' →' : ''}</a></div>
+        <a class="btn ${k === 'silla' ? '' : 'ghost'}" href="#L-02">이야기 시작하기${k === 'silla' ? '' : ''}</a></div>
       </div>`).join('')}
     </div>
     <p class="locktxt a-up d5">${ic('lock')}대화형 스토리를 마치면 오늘의 땅따먹기가 열려요</p>
@@ -414,7 +424,7 @@ S['L-02'] = {
         <div class="say"><span style="font-size:14px;font-weight:700;opacity:.7;display:block;margin-bottom:6px">시간 안내인</span>마지막 <em>시간의 틈</em>이 열렸어!<br>삼국이 하나가 되기까지의 역사가<br>바뀌지 않도록 지켜 줘.</div>
         <div class="mcard"><div class="lb">MISSION</div><b>실제 역사와 같은 선택을 하세요. 틀린 선택을 하면 역사가 흔들려요.</b>
           <ul><li>${ic('branch')}중요한 순간마다 두 개의 선택지가 나와요</li><li>${ic('book')}만난 인물과 사건은 도감에 자동으로 모여요</li><li>${ic('map')}이야기를 마치면 오늘의 땅따먹기가 열려요</li></ul></div>
-        <a class="btn" href="#L-03">648년으로 출발 →</a>
+        <a class="btn" href="#L-03">648년으로 출발</a>
       </div>
     </div>
   </div>`
@@ -519,7 +529,7 @@ S['L-08'] = {
         <div class="people">
           ${[['김춘추', '나당 동맹 (648)', `${IMG}kimchunchu.jpg`], ['김유신', '황산벌 전투 (660)', `${IMG}kimyusin.jpg`], ['계백', '황산벌 전투 (660)', `${IMG}gyebaek.jpg`], ['남생', '고구려의 내분', `${IMG}namsaeng.jpg`], ['문무왕', '매소성·기벌포 (675·676)', `${IMG}munmu.jpg`]].map(([n, e, im], i) => `<div class="person d${i + 3}">${im ? `<div class="im" style="background-image:url(${im})"></div>` : `<div class="im">${ph(n).replace('ph-person', 'ph-person" style="height:100%')}</div>`}<div class="tx"><b>${n}</b>${e}</div></div>`).join('')}
         </div>
-        <div class="unlock a-up d8"><span class="ic">${ic('unlock')}</span><div>오늘의 땅따먹기가 열렸어요!<br><span class="muted" style="font-weight:500;font-size:13px">통일 관문 3곳을 정복해 지도를 완성해 보세요.</span></div><a class="btn" href="#M-01" style="margin-left:auto">땅따먹기 하러 가기 →</a></div>
+        <div class="unlock a-up d8"><span class="ic">${ic('unlock')}</span><div>오늘의 땅따먹기가 열렸어요!<br><span class="muted" style="font-weight:500;font-size:13px">통일 관문 3곳을 정복해 지도를 완성해 보세요.</span></div><a class="btn" href="#M-01" style="margin-left:auto">땅따먹기 하러 가기</a></div>
       </div>
     </div>
   </div>${fab()}`,
@@ -539,7 +549,7 @@ S['M-01'] = {
     <h1 class="h1 a-up" style="font-size:26px">${bud('silla', 'h1b')}내 나라로 삼국을 통일하라!</h1>
     <div class="mapwrap">
       <div class="mapbox a-fade">${mapSVG()}
-        <div class="mapnote">★ 마지막 관문 3곳을 정복하면 내 나라로 삼국 통일! · 관문을 눌러 문제를 풀어요</div>
+        <div class="mapnote">★ 마지막 관문 3곳을 정복하면 내 나라로 삼국 통일! 관문을 눌러 문제를 풀어요</div>
         <div class="legend"><span><i style="background:var(--silla)"></i>내 영토(신라)</span><span><i style="background:#fbfbf9;border:1px solid #b9c0c8"></i>미정복</span><span><i style="background:#fff3cc;border:1.5px dashed #d79b00"></i>통일 관문</span></div>
         <div class="zoomhint"><button>＋</button><button>－</button></div>
       </div>
@@ -710,7 +720,7 @@ S['M-07'] = {
   html: () => `${header('map')}<div class="page" style="padding-top:16px"><h1 class="h1" style="font-size:26px">${bud('silla', 'h1b')}내 나라로 삼국을 통일하라!</h1><div class="mapwrap">
     <div class="mapbox" id="m7">${mapSVG({ gates: [] })}
       <div class="banner">${ic('sparkle')}축하해요! <span>신라</span>로 삼국을 통일했어요</div>
-      <div class="gsay">${bud('guide')}<div>게임에서는 네가 고른 나라가 통일했지만,<br><em>실제 역사에서는 신라가 676년에 삼국 통일</em>을 이루었어!</div><a class="btn" href="#M-08" style="margin-left:auto">수료증 받기 →</a></div>
+      <div class="gsay">${bud('guide')}<div>게임에서는 네가 고른 나라가 통일했지만,<br><em>실제 역사에서는 신라가 676년에 삼국 통일</em>을 이루었어!</div><a class="btn" href="#M-08" style="margin-left:auto">수료증 받기</a></div>
     </div>${mapPanel({ n: 24, cuts: 6 })}</div></div>${fab()}`,
   init() {
     if (CAP) return;
@@ -735,7 +745,7 @@ S['M-08'] = {
       <div class="rank">
         <div class="me2"><b style="font-size:15px">나의 결과</b><div class="grid3"><div>정답률(첫 시도)<b>85%</b></div><div>정복한 지역<b>24/24</b></div><div>학급 순위 ${ic('lock')}<b>3위</b></div></div><p class="muted" style="font-size:12px;margin-top:8px">내 순위는 나와 선생님만 볼 수 있어요.</p></div>
         <div class="top5"><b style="font-size:15px">우리 반 상위 5명</b><span class="muted" style="font-size:12px;margin-left:6px">수업 전 공지된 방식</span><ul style="margin-top:8px">${['별빛', '바람', '하늘', '새벽', '구름'].map((n, i) => `<li><span class="n">${i + 1}</span>${n}${n === '하늘' ? ' <span class="pill silla" style="padding:2px 8px">나</span>' : ''}</li>`).join('')}</ul></div>
-        <div style="display:flex;gap:10px"><button class="btn line" style="flex:1">게시판에 올리기</button><a class="btn" href="#B-01" style="flex:1">보드게임 대기실로 →</a></div>
+        <div style="display:flex;gap:10px"><button class="btn line" style="flex:1">게시판에 올리기</button><a class="btn" href="#B-01" style="flex:1">보드게임 대기실로</a></div>
       </div>
     </div>
   </div>`
@@ -813,12 +823,12 @@ S['B-01'] = {
   html: () => {
     const locked = qp('s') === 'lock';
     return `${header('board')}<div class="page">
-    <div class="a-up"><span class="pill dark">보드게임 · 실시간 수업이 시작되어 열렸어요</span></div>
+    <p class="kicker2 a-up">실시간 수업이 시작되어 보드게임이 열렸어요</p>
     <h1 class="h1 a-up d1" style="margin-top:12px">${bud('baek', 'h1b')}팀 대항 삼국 부루마블</h1>
     <p class="sub a-up d2">1~6차시에 배운 삼국 시대 전체를 팀과 함께 복습해요.</p>
     <div class="lobby">
       <div class="card a-up d2" style="padding:24px">
-        <div class="boxh">우리 팀 · <span style="display:flex;align-items:center;gap:8px"><i style="width:14px;height:14px;border-radius:50%;background:${TEAMS[1][1]};display:inline-block"></i>2팀</span><span style="margin-left:auto;display:flex;gap:8px"><span class="pill" style="background:#ecfbf2;color:var(--ok)">${ic('mic')}팀 마이크 켜짐</span><span class="pill">${ic('chat')}팀 채팅</span></span></div>
+        <div class="boxh">우리 팀 <span style="display:flex;align-items:center;gap:8px"><i style="width:14px;height:14px;border-radius:50%;background:${TEAMS[1][1]};display:inline-block"></i>2팀</span><span style="margin-left:auto;display:flex;gap:8px"><span class="lb-st ok">${ic('mic')}팀 마이크 켜짐</span><span class="lb-st">${ic('chat')}팀 채팅</span></span></div>
         <div class="mem">${['하늘', '별빛', '도윤', '서아', '지호', '민준'].map((n, i) => `<div class="${n === '하늘' ? 'me3' : ''}"><i style="background-image:url(${IMG}${['cut1', 'cut2', 'cut3'][i % 3]}.jpg)"></i>${n}<span class="muted" style="margin-left:auto;font-size:11px">${i + 1}번</span></div>`).join('')}</div>
         <p class="muted" style="font-size:13px;margin-top:12px">주사위는 팀원이 번호 순서대로 돌아가며 굴려요. 오늘 하늘 님은 <b style="color:var(--ink)">3번째</b>예요.</p>
         <div class="boxh" style="margin-top:22px">게임 규칙</div>
@@ -826,10 +836,10 @@ S['B-01'] = {
       </div>
       <div class="card a-up d3 ${locked ? '' : ''}" style="padding:24px;display:flex;flex-direction:column">
         ${locked ? `<div style="flex:1;display:grid;place-items:center;text-align:center"><div><div style="font-size:54px">${ic('lock')}</div><h3 style="font-size:22px;margin-top:10px">보드게임은 선생님이 열어 줘요</h3><p class="muted" style="margin-top:8px;line-height:1.6">그동안 도감을 둘러보거나<br>지난 이야기를 다시 볼 수 있어요.</p><div style="display:flex;gap:8px;justify-content:center;margin-top:18px"><a class="btn ghost sm" href="#D-01">도감 둘러보기</a><a class="btn ghost sm" href="#L-01">지난 이야기</a></div></div></div>`
-        : `<div class="boxh">선생님이 게임을 열었어요 <span class="pill" style="background:#ecfbf2;color:var(--ok)">● 4팀 모두 입장</span></div>
-        <div style="flex:1;display:grid;place-items:center"><div style="text-align:center"><div class="muted" style="font-size:14px;font-weight:700">모든 팀이 함께 시작해요</div><div class="count" id="cnt">00:12</div><div class="muted" style="font-size:13px">제한 시간 25분 · 시간이 끝나면 코인 순으로 순위</div></div></div>
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${TEAMS.map(([n, c], i) => `<div style="padding:12px;border-radius:var(--r);background:var(--soft);text-align:center;font-weight:800;font-size:13px"><i style="display:block;width:22px;height:22px;border-radius:50%;background:${c};margin:0 auto 6px"></i>${n}<small style="display:block;color:var(--ok);font-size:11px">준비 완료</small></div>`).join('')}</div>
-        <a class="btn" href="#B-02" style="margin-top:16px">준비 완료 ✓</a>`}
+        : `<div class="boxh">선생님이 게임을 열었어요 <span class="lb-st ok"><i class="dot"></i>4팀 모두 입장</span></div>
+        <div style="flex:1;display:grid;place-items:center"><div style="text-align:center"><div class="muted" style="font-size:14px;font-weight:700">모든 팀이 함께 시작해요</div><div class="count" id="cnt">00:12</div><div class="muted" style="font-size:13px">제한 시간 25분, 시간이 끝나면 코인 순으로 순위를 정해요</div></div></div>
+        <div class="lb-teams">${TEAMS.map(([n, c], i) => `<div><i style="display:block;width:22px;height:22px;border-radius:50%;background:${c};margin:0 auto 6px"></i>${n}<small style="display:block;color:var(--ok);font-size:11px">준비 완료</small></div>`).join('')}</div>
+        <a class="btn" href="#B-02" style="margin-top:16px">준비 완료</a>`}
       </div>
     </div></div>${fab()}`;
   },
@@ -906,7 +916,7 @@ S['B-06'] = {
       <div class="card a-up d6" style="padding:18px 22px;text-align:left;width:340px"><div class="muted" style="font-size:12px;font-weight:700">4위</div><b style="font-size:16px">4팀 · 700냥 · 땅 2칸</b></div>
       <div class="card a-up d7" style="padding:18px 22px;text-align:left;width:340px"><div class="muted" style="font-size:12px;font-weight:700">우리 팀 퀴즈 결과</div><b style="font-size:16px">2팀 정답률 78% (14문제 중 11개)</b></div>
     </div>
-    <div class="gsay a-up d8" style="position:static;max-width:700px;margin:22px auto 0;background:var(--soft);box-shadow:none;text-align:left">${bud('guide')}모두 수고했어! 이제 지금까지 틀린 문제를 돌아볼 시간이야.<a class="btn" href="#R-01" style="margin-left:auto">자기성찰 하러 가기 →</a></div>
+    <div class="gsay a-up d8" style="position:static;max-width:700px;margin:22px auto 0;background:var(--soft);box-shadow:none;text-align:left">${bud('guide')}모두 수고했어! 이제 지금까지 틀린 문제를 돌아볼 시간이야.<a class="btn" href="#R-01" style="margin-left:auto">자기성찰 하러 가기</a></div>
   </div>`,
   init() { if (!CAP) setTimeout(() => confetti(70), 900); }
 };
@@ -926,7 +936,7 @@ S['R-01'] = {
     <p class="sub a-up d2">1~6차시 땅따먹기에서 틀린 문제 8개 중 5개를 골랐어요(주요 거점·여러 번 틀린 문제 먼저). 나머지 3개는 수업 후 복습함에 있어요.</p>
     <div class="rf"><div class="wq">${WQ.map(([m, q, a, r, ex, star], i) => `<div class="wqi d${i + 2}"><div class="n ${star ? 'star' : ''}">${star ? '★' : i + 1}</div><div><div class="meta">${m}</div><h4>${q}</h4><div class="ans"><span class="mine">내 답: ${a}</span><span class="right">정답: ${r}</span></div><div class="ex">${ex}</div></div><a class="lnk" href="#D-01" style="white-space:nowrap">${ic('book')}도감</a></div>`).join('')}</div>
     <div><div class="card a-up d3" style="padding:22px"><b style="font-size:16px">나의 땅따먹기 기록</b><div class="kpis" style="grid-template-columns:1fr 1fr;margin-top:12px"><div class="kpi"><small>전체 문제</small><b>54</b></div><div class="kpi"><small>정답률(첫 시도)</small><b>85%</b></div><div class="kpi"><small>틀린 문제</small><b>8</b></div><div class="kpi"><small>다시 풀어 맞힘</small><b>8</b></div></div>
-      <p class="muted" style="font-size:13px;margin-top:14px;line-height:1.6">문제마다 내 답과 정답, 해설을 살펴본 뒤 체크리스트로 넘어가요.</p><a class="btn" href="#R-02" style="width:100%;margin-top:14px">체크리스트 하러 가기 →</a></div></div></div>
+      <p class="muted" style="font-size:13px;margin-top:14px;line-height:1.6">문제마다 내 답과 정답, 해설을 살펴본 뒤 체크리스트로 넘어가요.</p><a class="btn" href="#R-02" style="width:100%;margin-top:14px">체크리스트 하러 가기</a></div></div></div>
   </div>${fab()}`
 };
 const reasons = ['시기 혼동', '인물 혼동', '원인과 결과 혼동', '기타'];
@@ -938,7 +948,7 @@ S['R-02'] = {
       <div class="wq">${WQ.slice(0, 4).map(([m, q, a, r, ex, star], i) => { const und = i === 3 || i === 2; const why = [1, 1, -1, -1][i]; return `<div class="wqi d${i + 1}" style="grid-template-columns:1fr auto"><div><div class="meta">${m}</div><h4>${q} <span class="muted" style="font-weight:600">→ ${r}</span></h4>${und ? '' : `<div class="chk">${reasons.map((t, k) => `<label class="${k === why ? 'on' : ''}"><span class="bx">${k === why ? '✓' : ''}</span>${t}</label>`).join('')}</div>`}</div><div class="seg"><button class="${und ? 'on' : ''}">이제 이해함</button><button class="${und ? '' : 'on warn2'}">아직 헷갈림</button></div></div>`; }).join('')}
         <p class="muted a-up d6" style="font-size:12.5px">'아직 헷갈림'을 고른 문제는 관련 도감 항목으로 이어져요.</p>
       </div>
-      <div class="goal a-up d3"><b style="font-size:15px">하위목표별 점검</b>${[['나는 김춘추·김유신·계백·남생·문무왕이 한 일을 통일 과정의 사건과 연결할 수 있다.', 0], ['나는 삼국의 성장부터 통일까지 주요 인물·사건·유물에 관한 질문에 답할 수 있다.', 1], ['나는 나당 동맹부터 676년 삼국 통일까지 다섯 사건을 순서와 원인·결과에 맞게 정리할 수 있다.', 0]].map(([t, v]) => `<div style="padding:12px;border-radius:var(--r);background:#fff"><p>${t}</p><div class="seg" style="margin-top:8px">${['잘함', '보통', '다시 볼래요'].map((x, k) => `<button class="${k === v ? 'on' : ''}">${x}</button>`).join('')}</div></div>`).join('')}<a class="btn" href="#R-03">다음 →</a></div>
+      <div class="goal a-up d3"><b style="font-size:15px">하위목표별 점검</b>${[['나는 김춘추·김유신·계백·남생·문무왕이 한 일을 통일 과정의 사건과 연결할 수 있다.', 0], ['나는 삼국의 성장부터 통일까지 주요 인물·사건·유물에 관한 질문에 답할 수 있다.', 1], ['나는 나당 동맹부터 676년 삼국 통일까지 다섯 사건을 순서와 원인·결과에 맞게 정리할 수 있다.', 0]].map(([t, v]) => `<div style="padding:12px;border-radius:var(--r);background:#fff"><p>${t}</p><div class="seg" style="margin-top:8px">${['잘함', '보통', '다시 볼래요'].map((x, k) => `<button class="${k === v ? 'on' : ''}">${x}</button>`).join('')}</div></div>`).join('')}<a class="btn" href="#R-03">다음</a></div>
     </div></div>${fab()}`,
   init() { $$('.seg').forEach((s) => s.querySelectorAll('button').forEach((b) => b.onclick = () => { s.querySelectorAll('button').forEach((x) => x.classList.remove('on', 'warn2')); b.classList.add('on'); if (b.textContent.includes('헷갈림')) b.classList.add('warn2'); })); $$('.chk label').forEach((l) => l.onclick = () => { l.classList.toggle('on'); l.querySelector('.bx').textContent = l.classList.contains('on') ? '✓' : ''; }); }
 };
@@ -978,7 +988,7 @@ S['D-01'] = {
     <p class="more">백제군은 네 번 싸워 모두 이겼지만, 반굴과 화랑 관창의 희생으로 사기가 오른 신라군에게 끝내 패했어요. 계백은 이 싸움에서 전사했고, 같은 해 사비성이 함락되어 백제가 멸망했어요.</p>
     <div class="think"><small>${ic('bulb')}이렇게 생각해 보세요</small>계백이 적은 군사로 끝까지 싸운 까닭은 무엇이었을까요?</div>
     <div class="kws">${['#계백', '#김유신', '#사비성 함락', '#나당 연합군'].map((k) => `<span>${k}</span>`).join('')}</div>
-    <div class="dacts"><a class="tlink" href="#L-01">백제편 이야기에서 다시 보기<svg class="arr" viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h25M20.5 1l5.5 5-5.5 5"/></svg></a></div></div></div>`)
+    <div class="dacts"><a class="tlink" href="#L-01">백제편 이야기에서 다시 보기<svg class="arr" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9.5 1.5l5 4.5-5 4.5"/></svg></a></div></div></div>`)
 };
 S['D-02'] = {
   html: () => dexPage('광개토대왕릉비', '유물·유적', `<div class="dbody a-up d2"><div class="im" style="background-image:url(${IMG}stele.jpg);background-color:#f3ecdd;background-size:contain;background-repeat:no-repeat" role="img" aria-label="높이 약 6.4m의 네모난 돌기둥 모양 비석, 네 면에 한자가 빼곡히 새겨져 있음"></div><div>
@@ -988,7 +998,7 @@ S['D-02'] = {
     <p class="more">고구려의 건국 이야기, 광개토대왕이 넓힌 영토와 정복 활동, 왕릉을 지키는 사람들(수묘인)에 관한 내용이 새겨져 있어요.</p>
     <div class="think"><small>${ic('bulb')}이렇게 생각해 보세요</small>장수왕은 왜 아버지의 업적을 커다란 비석에 새겼을까요?</div>
     <div class="kws">${['#광개토대왕', '#장수왕', '#영락'].map((k) => `<span>${k}</span>`).join('')}</div>
-    <div class="dacts"><a class="tlink" href="#L-01">3차시 이야기에서 다시 보기<svg class="arr" viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h25M20.5 1l5.5 5-5.5 5"/></svg></a></div></div></div>`)
+    <div class="dacts"><a class="tlink" href="#L-01">3차시 이야기에서 다시 보기<svg class="arr" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9.5 1.5l5 4.5-5 4.5"/></svg></a></div></div></div>`)
 };
 S['C-01'] = {
   html: () => `${S['D-01'].html()}<div class="scrim" style="inset:64px 0 0 0;background:rgba(18,22,30,.25)"></div>
@@ -1028,9 +1038,9 @@ S['P-01'] = {
           ${f.warn ? `<div class="ig-warn">${ic('alert')}역사가 바뀌려 하고 있어!</div>` : ''}
           ${f.imgs.length > 1 ? `<span class="ig-cnt">1/${f.imgs.length}</span><button class="ig-arr l" aria-label="이전 사진">${ic('chevl')}</button><button class="ig-arr r" aria-label="다음 사진">${ic('chevr')}</button>` : ''}
         </div>
-        <div class="ig-ac"><button class="lk ${f.on ? 'on' : ''}" aria-label="좋아요">${ic('heart')}</button><button aria-label="댓글">${ic('chat')}</button><button aria-label="공유">${ic('send')}</button>
+        <div class="ig-ac"><button class="lk ${f.on ? 'on' : ''}" aria-label="좋아요">${ic('igheart')}</button><button aria-label="댓글">${ic('igchat')}</button><button aria-label="공유">${ic('igsend')}</button>
           ${f.imgs.length > 1 ? `<span class="ig-dots">${f.imgs.map((_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</span>` : '<span class="ig-dots"></span>'}
-          <button class="bm" aria-label="저장">${ic('bookmark')}</button></div>
+          <button class="bm" aria-label="저장">${ic('igbm')}</button></div>
         <p class="ig-likes">좋아요 <b data-n="${f.like}">${f.like}</b>개</p>
         <p class="ig-cap"><b>${f.n}</b> ${f.tx}</p>
         <a class="ig-more" href="#P-01">댓글 ${f.c}개 모두 보기</a>
