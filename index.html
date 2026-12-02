@@ -264,28 +264,6 @@ b,strong,.btn,.pill,.hd nav a.on,.tabs button,.lg-tabs a{font-weight:600}
     </div>
     <div class="btns reveal"><a class="tlink" href="prototype/index.html#H-00">학생으로 시작하기<svg class="arr" viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h25M20.5 1l5.5 5-5.5 5"/></svg></a><a class="tlink sub" href="prototype/index.html#H-00?role=t">교사용 둘러보기<svg class="arr" viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h25M20.5 1l5.5 5-5.5 5"/></svg></a></div>
 
-    <div class="win reveal">
-      <aside class="side">
-        <div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="ic"><span>⌕</span><span>＋</span></div></div>
-        <div class="tiles">
-          <div class="tile on" data-name="시간 안내인"><span data-buddy="guide"></span>시간 안내인</div>
-          <div class="tile" data-name="고구려 친구"><span data-buddy="gogu"></span>고구려</div>
-          <div class="tile" data-name="신라 친구"><span data-buddy="silla"></span>신라</div>
-        </div>
-        <div class="blist">
-          <div class="bi"><span data-buddy="baek"></span><div><b>백제</b><span class="t">황산벌 이야기가 준비됐어요</span></div></div>
-          <div class="bi"><span data-buddy="gaya"></span><div><b>가야</b><span class="t">자기성찰 한 줄, 같이 써 볼까요?</span></div></div>
-          <div class="bi"><span data-buddy="dex"></span><div><b>도감</b><span class="t">새 유물 카드 2장이 들어왔어요</span></div></div>
-          <div class="bi"><span data-buddy="board"></span><div><b>게시판</b><span class="t">바람 님이 인생네컷을 올렸어요</span></div></div>
-        </div>
-      </aside>
-      <div class="chat">
-        <div class="ch"><span class="chip" id="chip"><span data-buddy="guide" id="chipBot"></span><span id="chipName">시간 안내인</span></span></div>
-        <div class="day">6차시 · 실시간 쌍방향 수업</div>
-        <div class="msgs" id="msgs"></div>
-        <div class="in">시간 안내인에게 물어보기…<span>↑</span></div>
-      </div>
-    </div>
   </div></section>
 
   <!-- 친구들 -->
@@ -382,43 +360,6 @@ b,strong,.btn,.pill,.hd nav a.on,.tabs button,.lg-tabs a{font-weight:600}
   }), { threshold: .18 });
   $$('.reveal, #row').forEach((el) => io.observe(el));
   $$('.hero .reveal').forEach((el, i) => { el.style.transitionDelay = i * .08 + 's'; });
-
-  /* 채팅 데모: 메시지가 하나씩 내려앉아요 */
-  const SCRIPT = [
-    ['g', '하늘 님, 오늘은 <b>6차시</b>예요! 삼국 통일의 과정을 정리하는 날이에요.'],
-    ['me', '좋아요! 어디부터 하면 돼요?'],
-    ['g', '먼저 대화형 스토리로 <b>648년</b>의 김춘추를 만나 봐요. 당과 동맹을 맺으러 가는 장면이에요.'],
-    ['ck', '<div>✓ <b>대화형 스토리</b> 10분</div><div>✓ <b>땅따먹기</b> 5분</div><div>✓ <b>팀 대항 보드게임</b> 40분 (실시간)</div><div>✓ <b>자기성찰</b> 5분</div>'],
-    ['card', '<img src="prototype/assets/img/kimchunchu.jpg" alt=""><div><small>신라편 · 대화형 스토리</small><b>김춘추가 기다리고 있어요</b></div><a class="go" href="prototype/index.html#L-01">이야기 시작 →</a>'],
-    ['me', '보드게임은 <span class="tag">@2팀</span>이랑 같이 하는 거죠?'],
-    ['g', '맞아요. 실시간 수업이 시작되면 열리고, 팀이 함께 말판을 돌려요. 그 전에 스토리부터 끝내 둬요!'],
-  ];
-  const box = $('#msgs'); let si = 0;
-  const step = () => {
-    if (si >= SCRIPT.length) { setTimeout(() => { box.innerHTML = ''; si = 0; step(); }, 4200); return; }
-    const [who, html] = SCRIPT[si++];
-    const put = () => {
-      const d = document.createElement('div');
-      d.className = 'm ' + (who === 'me' ? 'me' : who === 'ck' ? 'ck' : who === 'card' ? 'card' : '');
-      d.innerHTML = html; box.appendChild(d);
-      while (box.scrollHeight > box.clientHeight && box.children.length > 1) box.removeChild(box.firstChild);
-      if (who !== 'me') Buddies.cheer($('#chipBot'));
-      setTimeout(step, who === 'me' ? 900 : 1500);
-    };
-    if (who !== 'me') { const t = document.createElement('div'); t.className = 'm typing'; t.innerHTML = '<i></i><i></i><i></i>'; box.appendChild(t); setTimeout(() => { t.remove(); put(); }, 900); }
-    else put();
-  };
-  setTimeout(step, 900);
-
-  /* 사이드바에서 친구를 고르면 위쪽 이름표가 바뀌어요 */
-  $$('.tile').forEach((t) => t.addEventListener('click', () => {
-    $$('.tile').forEach((x) => x.classList.toggle('on', x === t));
-    const k = t.querySelector('[data-buddy]').dataset.buddy;
-    const chip = $('#chip'); chip.querySelector('[data-buddy]').remove();
-    const nb = document.createElement('span'); nb.dataset.buddy = k; nb.id = 'chipBot'; chip.prepend(nb);
-    $('#chipName').textContent = t.dataset.name;
-    setTimeout(() => Buddies.cheer(nb), 30);
-  }));
 
   /* 자기성찰 타이핑 */
   const REF = '나는 <u>나당 동맹부터 삼국 통일까지의 순서</u>를 잘 이해했다. 나는 <u>근초고왕과 장수왕의 업적</u>을 다시 확인해야겠다.';
