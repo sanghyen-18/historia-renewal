@@ -1794,3 +1794,15 @@ body[data-screen^="D-"] .tabs button.on{border-color:var(--ink)!important}
 /* 미션 화면: 어두운 배경 위 링크는 흰 글씨 */
 .mission a.btn{color:#fff!important}
 .mission a.btn::after{background:#fff!important}
+
+/* 2026-12 인생네컷 세로 스트립(702×2040) 교체 — 잘리지 않게 전체 표시 */
+.cuts div:not(.empty){background-color:#fff;background-size:contain;background-position:center;background-repeat:no-repeat}
+.paper .cuts6 div{aspect-ratio:702/2040;background-size:cover;background-position:center top}
+.shotbox .cutflip .cd{width:auto!important;background:none;box-shadow:none;overflow:visible}
+.shotbox .cutflip .cd img{width:auto;height:340px;aspect-ratio:auto;object-fit:contain;box-shadow:var(--shadow2)}
+.shotbox .cutflip .cd .cp{display:none}
+.cprev .canvas{grid-template-columns:132px 1fr}
+.cframe .fcap small{display:none}
+.mycuts i{background-position:center 6%}
+.ig-track>div[style*="cut"]{background-color:#ece9e2;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important}
+.ig-hot i[style*="cut"],.hot div i[style*="cut"]{background-position:center 6%!important}

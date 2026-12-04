@@ -119,10 +119,10 @@ function mapSVG({ gates = GATES, own = 'all', fillAnim = [], labels = true, vb =
 }
 const FRAV = { 하늘: 'av_face', 바람: 'fr1', 별빛: 'fr2', 새벽: 'fr3', 노을: 'fr4', 이슬: 'fr5' };
 const ph3n = (n, i) => FRAV[n] ? `<i style="background-image:url(${IMG}${FRAV[n]}.jpg)"></i>` : ph3(i);
-const ph3 = (i, st = '') => `<i style="background-image:url(${IMG}${i === 0 ? 'av_face' : 'cut' + (i % 3 + 1)}.jpg);${st}"></i>`;
+const ph3 = (i, st = '') => `<i style="background-image:url(${IMG}${i === 0 ? 'av_face' : 'fr' + (i % 5 + 1)}.jpg);${st}"></i>`;
 const mapPanel = (extra = {}) => {
   const n = extra.n ?? 21, cuts = extra.cuts ?? 5;
-  const cutImgs = ['cut1', 'cut2', 'cut3', 'cut1', 'cut2', 'cut3'];
+  const cutImgs = ['cut1', 'cut2', 'cut3', 'cut4', 'cut5', 'cut6'];
   return `<aside class="panel">
     <div class="pcard sel a-up"><div class="lb">선택한 나라</div><div class="big" style="display:flex;align-items:center;gap:10px">${bud('silla')}신라</div><div class="lb" style="margin-top:4px">1차시에 경주에서 출발했어요</div></div>
     <div class="pcard a-up d1"><div class="lb">정복한 지역</div><div class="big">${n} <small>/ 24</small></div><div class="pbar"><i style="width:${n / 24 * 100}%"></i></div><div class="lb" style="margin-top:8px;display:flex;gap:12px"><span>● 정복</span><span>○ 미정복</span><span style="color:#8a6500">★ 통일 관문</span></div></div>
@@ -188,7 +188,7 @@ const HM_FEATS = [
   ['D-02', '역사도감', 'dex', '이야기에서 만난 인물·사건·유물이 도감에 모여요.',
     `<div class="hm-img" style="height:150px;background:#f3ede0"><img src="${IMG}stele.jpg" alt="" style="object-fit:contain"></div><div class="hm-lb">유물·유적 · 414년</div><b style="font-size:15px">광개토대왕릉비</b>`],
   ['P-01', '게시판 · 인생네컷', 'board', '모은 인생네컷과 스토리 장면을 꾸며 반 친구들과 나눠요.',
-    `<div class="hm-img" style="height:160px"><img src="${IMG}cut2.jpg" alt="" style="object-position:center 25%"></div><div class="hm-lb">하늘 · 방금 전</div>문무왕이랑 기벌포에서 한 컷!`],
+    `<div class="hm-img" style="height:160px"><img src="${IMG}cut6.jpg" alt="" style="object-position:center 8%"></div><div class="hm-lb">하늘 · 방금 전</div>6차시 인생네컷까지 다 모았어요!`],
   ['R-01', '자기성찰', 'gaya', '틀린 문제를 다시 보고, 오늘 이해한 점과 다시 볼 점을 한두 줄로 정리해요.',
     `<div class="hm-lb">한두 줄 성찰</div><div class="hm-ref" id="hmRef"></div><span class="hm-chip"><i></i>제출하면 선생님이 피드백을 남겨요</span>`],
 ];
@@ -696,7 +696,7 @@ S['M-06'] = {
         <button class="btn" id="shoot" style="width:100%;margin-top:20px">${ic('camera')}찰칵! 인생네컷 찍기</button>
         <p class="muted" style="font-size:12px;margin-top:10px">인생네컷은 캐릭터 그림으로 만들어요. 실제 사진은 쓰지 않아요.</p>
       </div>
-      <div class="shotbox ${shot ? 'shot' : ''}" id="strip"><div class="ready">${ic('camera')}<br>포즈를 고르고<br>찰칵!</div><div class="cutflip"><div class="cd"><img src="${IMG}cut2.jpg" alt="문무왕과 하늘의 인생네컷 그림"><div class="cp">문무왕 × 하늘 · 기벌포에서</div></div></div></div></div>
+      <div class="shotbox ${shot ? 'shot' : ''}" id="strip"><div class="ready">${ic('camera')}<br>포즈를 고르고<br>찰칵!</div><div class="cutflip"><div class="cd"><img src="${IMG}cut6.jpg" alt="6차시 인생네컷 그림"><div class="cp">6차시 · 삼국 통일의 과정</div></div></div></div></div>
     </div>
     ${shot ? '<a class="btn" href="#M-07" style="width:100%;margin-top:16px">지도로 돌아가기</a>' : ''}
   </div>`;
@@ -741,7 +741,7 @@ S['M-08'] = {
       <div class="paper">
         <div class="tt">CERTIFICATE</div><h2>Historia 시간 여행 수료증</h2>
         <p><b>하늘</b> 님은 1~6차시 시간 여행을 마치고<br>삼국 통일의 순간을 지켜 냈습니다.</p>
-        <div class="cuts6">${['cut1', 'cut2', 'cut3', 'cut1', 'cut3', 'cut2'].map((c, i) => `<div class="d${i + 2}" style="background-image:url(${IMG}${c}.jpg)"></div>`).join('')}</div>
+        <div class="cuts6">${['cut1', 'cut2', 'cut3', 'cut4', 'cut5', 'cut6'].map((c, i) => `<div class="d${i + 2}" style="background-image:url(${IMG}${c}.jpg)"></div>`).join('')}</div>
         <div class="dt">2026년 11월 30일 · Historia</div><div class="seal">Historia<br>수료</div>
       </div>
       <div class="rank">
@@ -835,7 +835,7 @@ S['B-01'] = {
     <div class="lobby">
       <div class="card a-up d2" style="padding:24px">
         <div class="boxh">우리 팀 <span style="display:flex;align-items:center;gap:8px"><i style="width:14px;height:14px;border-radius:50%;background:${TEAMS[1][1]};display:inline-block"></i>2팀</span><span style="margin-left:auto;display:flex;gap:8px"><span class="lb-st ok">${ic('mic')}팀 마이크 켜짐</span><span class="lb-st">${ic('chat')}팀 채팅</span></span></div>
-        <div class="mem">${['하늘', '별빛', '도윤', '서아', '지호', '민준'].map((n, i) => `<div class="${n === '하늘' ? 'me3' : ''}"><i style="background-image:url(${IMG}${FRAV[n] || ['cut1', 'cut2', 'cut3'][i % 3]}.jpg)"></i>${n}<span class="muted" style="margin-left:auto;font-size:11px">${i + 1}번</span></div>`).join('')}</div>
+        <div class="mem">${['하늘', '별빛', '도윤', '서아', '지호', '민준'].map((n, i) => `<div class="${n === '하늘' ? 'me3' : ''}"><i style="background-image:url(${IMG}${FRAV[n] || ['fr2', 'fr3', 'fr4', 'fr5'][i % 4]}.jpg)"></i>${n}<span class="muted" style="margin-left:auto;font-size:11px">${i + 1}번</span></div>`).join('')}</div>
         <p class="muted" style="font-size:13px;margin-top:12px">주사위는 팀원이 번호 순서대로 돌아가며 굴려요. 오늘 하늘 님은 <b style="color:var(--ink)">3번째</b>예요.</p>
         <div class="boxh" style="margin-top:22px">게임 규칙</div>
         <div class="rules">${[['coin', '팀마다 <b>1,000냥</b>으로 시작해요'], ['help', '주인 없는 땅에 도착하면 <b>퀴즈</b>를 맞혀 땅을 차지해요 (30초)'], ['toll', '다른 팀 땅에 도착하면 <b>통행료</b>를 내요'], ['flag', '판을 한 바퀴 돌 때마다 <b>+200냥</b>'], ['eye', '코인을 모두 잃으면 <b>관전 퀴즈</b> 3개 연속 정답으로 복귀']].map(([i, t]) => `<div><span class="ri">${ic(i)}</span><span>${t}</span></div>`).join('')}</div>
@@ -1022,7 +1022,7 @@ S['C-01'] = {
 /* ---------- 게시판 ---------- */
 const FEED_ST = [['av_face', '내 소식', 'me'], ['fr1', '바람', ''], ['fr2', '별빛', ''], ['fr3', '새벽', ''], ['teacher-face', '선생님', 'seen'], ['fr4', '노을', 'seen'], ['fr5', '이슬', 'seen']];
 const FEED = [
-  { av: 'av_face', n: '하늘', tag: '#인생네컷', t: '방금 전', imgs: ['cut2', 'cut3'], like: 12, on: true, c: 3, tx: '문무왕이랑 기벌포에서 한 컷! 드디어 6장 다 모았다!' },
+  { av: 'av_face', n: '하늘', tag: '#인생네컷', t: '방금 전', imgs: ['cut6', 'cut5'], like: 12, on: true, c: 3, tx: '6차시 인생네컷까지 드디어 6장 다 모았다!' },
   { av: 'fr1', n: '바람', tag: '#스토리캡처', t: '10분 전', imgs: ['palace'], warn: true, like: 15, c: 6, tx: '이 경고 처음 봄ㅋㅋ 김춘추한테 혼자 싸우자고 했다가 혼남' },
 ];
 S['P-01'] = {
@@ -1057,7 +1057,7 @@ S['P-01'] = {
       <div class="ig-me"><i style="background-image:url(${IMG}av_face.jpg)"></i><div><b>하늘</b><span>3학년 2반 · 신라</span></div><a href="#A-01">아바타 바꾸기</a></div>
       <a class="ig-new" href="#P-02">${ic('plussq')}새 게시물 올리기</a>
       <div class="ig-hd"><b>우리 반 인기 게시물</b><a href="#P-01">모두 보기</a></div>
-      ${[['cut2', '별빛', '황산벌 선택지에서 두 번 틀렸는데…', 8], ['cut3', '바람', '역사가 바뀌려 하고 있어!!', 15], ['cut1', '새벽', '수료증 받았다!', 11]].map(([im, n, t, k]) => `<a class="ig-hot" href="#P-01"><i style="background-image:url(${IMG}${im}.jpg)"></i><div><b>${t}</b><span>${n} · 좋아요 ${k}개</span></div></a>`).join('')}
+      ${[['cut4', '별빛', '황산벌 선택지에서 두 번 틀렸는데…', 8], ['cut5', '바람', '역사가 바뀌려 하고 있어!!', 15], ['cut2', '새벽', '수료증 받았다!', 11]].map(([im, n, t, k]) => `<a class="ig-hot" href="#P-01"><i style="background-image:url(${IMG}${im}.jpg)"></i><div><b>${t}</b><span>${n} · 좋아요 ${k}개</span></div></a>`).join('')}
       <p class="ig-foot">0차시에 정한 이름(실명 또는 닉네임)과 아바타로 활동해요 · 게시물은 선생님이 관리해요</p>
     </aside>
   </div>${fab()}`,
@@ -1080,7 +1080,7 @@ S['P-01'] = {
   }
 };
 const EMO = ['sparkle', 'crown', 'heart', 'sword', 'gate', 'camera', 'flame', 'laugh'];
-const MYCUTS = [['cut1', '1차시', '삼국의 성립'], ['cut2', '2차시', '중앙 집권'], ['cut3', '3차시', '백제·고구려'], ['cut1', '4차시', '신라의 성장'], ['cut3', '5차시', '수·당과 고구려'], ['cut2', '6차시', '기벌포 · 문무왕']];
+const MYCUTS = [['cut1', '1차시', '삼국과 가야의 형성'], ['cut2', '2차시', '중앙 집권 체제의 정비'], ['cut3', '3차시', '백제와 고구려의 세력 확대'], ['cut4', '4차시', '새로운 강자 신라'], ['cut5', '5차시', '수·당과 고구려'], ['cut6', '6차시', '삼국 통일의 과정']];
 const FRAMES = [['기본', '#ffffff', '#16191f'], ['고구려', '#c8463d', '#fff'], ['백제', '#3f6fb5', '#fff'], ['신라', '#f2b705', '#16191f']];
 S['P-02'] = {
   html: () => `${header('feed')}<div class="page" style="padding-top:18px">
@@ -1089,18 +1089,18 @@ S['P-02'] = {
     <div class="compose">
       <div class="cprev a-up d2"><div class="post" style="border:0;border-radius:var(--r);animation:none"><div class="h">${ph3(0)}<div>하늘<small>미리보기</small></div></div></div>
         <div class="canvas" id="cv">
-          <div class="cframe" id="atCut" style="--fb:#f2b705;--ft:#16191f"><img id="cutImg" src="${IMG}cut2.jpg" alt="내 인생네컷"><div class="fcap"><b id="cutCap">6차시 · 기벌포 · 문무왕</b><small>Historia 인생네컷 · 하늘</small></div></div>
+          <div class="cframe" id="atCut" style="--fb:#f2b705;--ft:#16191f"><img id="cutImg" src="${IMG}cut6.jpg" alt="내 인생네컷"><div class="fcap"><b id="cutCap">6차시 · 삼국 통일의 과정</b><small>Historia 인생네컷 · 하늘</small></div></div>
           <div class="story" id="atStory" style="background-image:url(${IMG}palace.jpg)"><span>김춘추: “당과 손을 잡아야 삼국을 하나로 만들 수 있어.”</span></div>
           <span class="stk" style="left:30px;top:16px">${ic('sparkle')}</span><span class="stk" style="left:188px;top:20px;animation-delay:.15s">${ic('crown')}</span><span class="stk" style="left:46%;top:22px;animation-delay:.3s">${ic('heart')}</span>
         </div>
-        <div style="padding:12px 18px;font-size:14px;line-height:1.6"><span id="ctx">기벌포까지 정복! 문무왕이랑 인생네컷 찍었다. 김춘추 대사도 같이 남겨 둠</span><div class="tags" id="ptags" style="margin-top:8px"></div></div>
+        <div style="padding:12px 18px;font-size:14px;line-height:1.6"><span id="ctx">6차시까지 인생네컷 다 모았다! 김춘추 대사도 같이 남겨 둠</span><div class="tags" id="ptags" style="margin-top:8px"></div></div>
       </div>
       <div class="card cpanel a-up d3">
         <div><div class="boxh">1. 내 인생네컷 고르기 <small>1~6차시에 모은 6장</small></div><div class="mycuts">${MYCUTS.map(([im, c, t], i) => `<button class="${i === 5 ? 'on' : ''}" data-i="${i}"><i style="background-image:url(${IMG}${im}.jpg)"></i><b>${c}</b><small>${t}</small></button>`).join('')}</div>
           <div class="attach2"><button class="on" data-t="atStory">${ic('film')}스토리 캡처 함께 올리기</button><button data-t="cert">${ic('grad')}수료증 붙이기</button></div></div>
         <div><div class="boxh">2. 인생네컷 프레임 <small>나라 색 테두리 + 날짜·장소 문구</small></div><div class="frames">${FRAMES.map(([t, b, f], i) => `<button class="${i === 3 ? 'on' : ''}" data-b="${b}" data-f="${f}"><span style="background:${b}"></span>${t}</button>`).join('')}</div></div>
         <div><div class="boxh">3. 이모지 스티커 <small>눌러서 붙이기</small></div><div class="emos">${EMO.slice(0, 8).map((e, i) => `<button class="${[0, 1, 2].includes(i) ? 'on' : ''}">${ic(e)}</button>`).join('')}</div></div>
-        <div><div class="boxh">4. 글 쓰기</div><textarea class="ta" id="cta">기벌포까지 정복! 문무왕이랑 인생네컷 찍었다. 김춘추 대사도 같이 남겨 둠</textarea></div>
+        <div><div class="boxh">4. 글 쓰기</div><textarea class="ta" id="cta">6차시까지 인생네컷 다 모았다! 김춘추 대사도 같이 남겨 둠</textarea></div>
         <div><div class="boxh">5. 해시태그 <small>직접 입력하고 Enter</small></div><div class="taginput"><span class="chips" id="tchips"></span><input id="tagin" placeholder="#태그 입력" maxlength="12"></div><div class="tags sug">${['#학습후기', '#보드게임', '#삼국통일'].map((t) => `<span>${t}</span>`).join('')}</div></div>
         <a class="btn" href="#P-01" style="justify-content:center">게시하기</a>
       </div>
@@ -1156,7 +1156,7 @@ S['T-03'] = {
     <h1 class="h1 a-up">${bud('gaya', 'h1b')}자기성찰 피드백 <span class="muted" style="font-size:16px;font-weight:600">· 제출 18명 / 24명 · 마감 12월 7일</span></h1>
     <div class="tfb">
       <div class="card a-up d1" style="padding:22px">
-        <div class="boxh"><span style="display:flex;align-items:center;gap:10px"><img src="${IMG}cut1.jpg" style="width:36px;height:36px;border-radius:50%;object-fit:cover">하늘</span><small>11월 30일 16:52 제출</small></div>
+        <div class="boxh"><span style="display:flex;align-items:center;gap:10px"><img src="${IMG}av_face.jpg" style="width:36px;height:36px;border-radius:50%;object-fit:cover">하늘</span><small>11월 30일 16:52 제출</small></div>
         <div class="sumrow"><span class="st g">이제 이해함 2</span><span class="st y">아직 헷갈림 2 · 인물 혼동</span><span class="st n">하위목표 1 잘함 · 2 보통 · 3 잘함</span></div>
         <div style="font-size:13px;font-weight:800;margin-top:18px">한두 줄 성찰</div>
         <div class="quote" style="margin-top:8px">나는 나당 동맹부터 삼국 통일까지 순서를 잘 이해했다. 나는 백제와 고구려 왕들의 업적이 헷갈려서 근초고왕과 장수왕을 다시 확인하고 싶다.</div>
