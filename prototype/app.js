@@ -117,6 +117,8 @@ function mapSVG({ gates = GATES, own = 'all', fillAnim = [], labels = true, vb =
   const sea = Object.entries(M.labels).filter(([k]) => k === '황해' || k === '동해').map(([k, [x, y]]) => `<text class="sea" x="${x}" y="${y}" text-anchor="middle">${k}</text>`).join('');
   return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice"><rect x="0" y="0" width="${M.w}" height="${M.h}" fill="#e6edf3"/><path class="ctx" d="${M.context}"/>${sea}${rs}${lb}${gs}</svg>`;
 }
+const FRAV = { 하늘: 'av_face', 바람: 'fr1', 별빛: 'fr2', 새벽: 'fr3', 노을: 'fr4', 이슬: 'fr5' };
+const ph3n = (n, i) => FRAV[n] ? `<i style="background-image:url(${IMG}${FRAV[n]}.jpg)"></i>` : ph3(i);
 const ph3 = (i, st = '') => `<i style="background-image:url(${IMG}${i === 0 ? 'av_face' : 'cut' + (i % 3 + 1)}.jpg);${st}"></i>`;
 const mapPanel = (extra = {}) => {
   const n = extra.n ?? 21, cuts = extra.cuts ?? 5;
@@ -292,9 +294,9 @@ S['H-01'] = {
 };
 
 /* 00 아바타 만들기 (0차시) */
-const AVOUT = ['교복', '니트 조끼', '후드티', '데님 재킷', '한복', '트레이닝복'];
-const AVPRE = { g: { 0: 'avm_g_uni', 1: 'avm_g_knit' }, b: { 4: 'avm_b_hanbok' } };
-const AVHAIR = { g: ['긴 웨이브', '단발', '포니테일', '숏컷', '긴 생머리', '똥머리'], b: ['곱슬 짧은 머리'] };
+const AVOUT = { g: ['교복', '니트 조끼', '후드티', '데님 재킷', '한복', '트레이닝복'], b: ['후드티', '카디건', '트랙 재킷', '셔츠', '니트 조끼', '야상 점퍼'] };
+const AVPRE = { g: { 0: 'avm_g_base', 1: 'avm_g_base', 2: 'avm_g_base', 3: 'avm_g_base', 4: 'avm_g_base', 5: 'avm_g_base' }, b: { 0: 'avm_b0', 1: 'avm_b1', 2: 'avm_b2', 3: 'avm_b3', 4: 'avm_b4', 5: 'avm_b5' } };
+const AVHAIR = { g: ['긴 웨이브', '단발', '포니테일', '숏컷', '똥머리', '양갈래'], b: ['곱슬 짧은 머리'] };
 const HCOL = ['#2f2f33', '#3f2c24', '#6b4a33', '#8a5a35', '#b08a6a', '#d6b996'];
 const TABS = [['face', '얼굴', '<circle cx="12" cy="12" r="8.5"/><path d="M9 14.5c1.6 1.4 4.4 1.4 6 0"/>'], ['hair', '헤어', '<path d="M5 19c-1-6 1-13 7-13s8 7 7 13M8 10c2 1 6 1 8-2"/>'], ['outfit', '의상', '<path d="M8 4l-4 3 2 4 2-1v10h8V10l2 1 2-4-4-3c-1 2-2.5 3-4 3S9 6 8 4z"/>'], ['acc', '소품', '<circle cx="7" cy="13" r="3.5"/><circle cx="17" cy="13" r="3.5"/><path d="M10.5 13h3"/>'], ['emo', '표정', '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14c1.8 2 5.2 2 7 0M9 9.5h.01M15 9.5h.01"/>']];
 S['A-01'] = {
@@ -303,7 +305,7 @@ S['A-01'] = {
     <h1 class="h1 a-up d1" style="margin-top:10px">${bud('guide', 'h1b')}시간 여행에 함께할 내 아바타를 만들어요</h1>
     <p class="sub a-up d1">나만의 아바타를 꾸미고, 이름을 정해요.</p>
     <div class="avmk">
-      <div class="avpv a-up d2"><span class="pvtag">미리보기</span><img id="avbig" src="${IMG}avm_g_knit.jpg" alt="아바타 미리보기"><div class="rot"><button aria-label="왼쪽으로 돌리기">↺</button><button aria-label="오른쪽으로 돌리기">↻</button></div><div class="pvnm" id="avnk">하늘</div></div>
+      <div class="avpv a-up d2"><span class="pvtag">미리보기</span><img id="avbig" src="${IMG}avm_g_base.webp" alt="아바타 미리보기"><div class="rot"><button aria-label="왼쪽으로 돌리기">↺</button><button aria-label="오른쪽으로 돌리기">↻</button></div><div class="pvnm" id="avnk">하늘</div></div>
       <div class="avpanel a-up d3">
         <div class="base"><b>기본 아바타</b><button class="on" data-c="g">여자<i>✓</i></button><button data-c="b">남자<i>✓</i></button></div>
         <div class="avtabs">${TABS.map(([k, t, ic]) => `<button data-t="${k}" class="${k === 'outfit' ? 'on' : ''}"><svg viewBox="0 0 24 24">${ic}</svg>${t}</button>`).join('')}</div>
@@ -315,11 +317,11 @@ S['A-01'] = {
     </div></div>${fab()}`,
   init() {
     const st = { c: 'g', tab: 'outfit', out: 1, hair: 0, hc: 3, skin: 1, acc: 0, emo: 0 };
-    const pv = () => { const k = (AVPRE[st.c] || {})[st.out]; if (k) { const im = $('#avbig'); if (!im.src.endsWith(k + '.jpg')) { im.classList.remove('pop'); void im.offsetWidth; im.src = IMG + k + '.jpg'; im.classList.add('pop'); } } };
-    const tile = (img, t, on, attr) => `<button class="tile ${on ? 'on' : ''}" ${attr}>${img ? `<img src="${IMG}${img}.jpg" alt="">` : ''}<span>${t}</span><i>✓</i></button>`;
+    const pv = () => { const k = (AVPRE[st.c] || {})[st.out]; if (k) { const im = $('#avbig'); if (!im.src.endsWith(k + '.webp')) { im.classList.remove('pop'); void im.offsetWidth; im.src = IMG + k + '.webp'; im.classList.add('pop'); } } };
+    const tile = (img, t, on, attr) => `<button class="tile ${on ? 'on' : ''}" ${attr}>${img ? `<img src="${IMG}${img}.webp" alt="">` : ''}<span>${t}</span><i>✓</i></button>`;
     const body = () => {
       const c = st.c, b = $('#avbody');
-      if (st.tab === 'outfit') b.innerHTML = `<h4>의상 선택</h4><div class="tgrid3">${AVOUT.map((t, i) => tile(`avo_${c}${i}`, t, st.out === i, `data-o="${i}"`)).join('')}</div>`;
+      if (st.tab === 'outfit') b.innerHTML = `<h4>의상 선택</h4><div class="tgrid3">${AVOUT[c].map((t, i) => tile(`avo_${c}${i}`, t, st.out === i, `data-o="${i}"`)).join('')}</div>`;
       else if (st.tab === 'hair') b.innerHTML = `<h4>헤어스타일</h4><div class="tgrid3 hair">${AVHAIR[c].map((t, i) => tile(`avh_${c}${i}`, t, st.hair === i, `data-h="${i}"`)).join('')}</div><div class="colrow"><b>머리 색상</b>${HCOL.map((x, i) => `<button class="sw2 ${st.hc === i ? 'on' : ''}" data-hc="${i}" style="background:${x}"></button>`).join('')}</div>`;
       else if (st.tab === 'face') b.innerHTML = `<h4>피부 톤</h4><div class="colrow">${['#f8e1cf', '#f1d1b5', '#e5bb97', '#d09f78', '#a97856'].map((x, i) => `<button class="sw2 ${st.skin === i ? 'on' : ''}" data-sk="${i}" style="background:${x}"></button>`).join('')}</div><h4 style="margin-top:18px">눈 모양</h4><div class="chips2">${['동그란 눈', '반달 눈', '또렷한 눈', '처진 눈'].map((t, i) => `<button class="${i === 0 ? 'on' : ''}">${t}</button>`).join('')}</div>`;
       else if (st.tab === 'acc') b.innerHTML = `<h4>소품 선택</h4><div class="chips2 big">${[['ban', '없음'], ['glasses', '안경'], ['bow', '머리핀'], ['hat', '모자'], ['bag', '책가방'], ['hourglass', '모래시계']].map(([e, t], i) => `<button class="${st.acc === i ? 'on' : ''}" data-a="${i}"><em>${ic(e)}</em>${t}</button>`).join('')}</div>`;
@@ -784,12 +786,16 @@ const LMK = {
     <path d="M9 46 L19 35 L30 30 L41 35 L51 46" stroke="#d6ccb6" stroke-width="6" fill="none" stroke-linejoin="round"/><path d="M9 42 L19 31 L30 26 L41 31 L51 42" stroke="#d6ccb6" stroke-width="3" stroke-dasharray="3 3" fill="none"/>`,
 };
 const LMK_AT = { 4: 'stele', 6: 'tomb', 13: 'stele', 14: 'crown', 17: 'gate', 18: 'gate', 19: 'fort' };
+/* 보드판: 일러스트 이미지 위 길(칸) 좌표 (원본 1448×1086 기준) */
+const BPT = [[720, 965], [590, 870], [470, 815], [360, 760], [260, 690], [200, 600], [300, 452], [370, 420], [400, 330], [455, 255], [560, 230], [650, 270], [810, 250], [920, 230], [1020, 270], [1070, 360], [960, 450], [930, 560], [1030, 640], [1140, 700], [1000, 790], [880, 840]];
+const KCOL = { goguryeo: '#a63a30', baekje: '#3a68a8', silla: '#b8860b', gaya: '#5f8a45', war: '#4a4f57', sp: '#2F4A3E' };
+const bp = (ci) => [BPT[ci][0] / 1448 * 100, BPT[ci][1] / 1086 * 100];
+const TOFF = [[-14, -6], [14, -6], [-14, 8], [14, 8]];
+const tokAt = (ci, t) => { const [x, y] = bp(ci); return `left:calc(${x}% + ${TOFF[t][0]}px);top:calc(${y}% + ${TOFF[t][1]}px)`; };
 function boardHTML({ tok = [3, 12, 9, 20], own = OWN, hl = null } = {}) {
-  const at = (ci) => { const [c, r] = POS[ci]; return `left:${(c - .5) / 7 * 100}%;top:${(r - .5) / 6 * 100}%`; };
-  const cells = CELLS.map(([n, k, s], i) => { const [c, r] = POS[i]; return `<div class="cell ${k === 'sp' ? 'special' : k} ${hl === i ? 'hl' : ''}" style="grid-column:${c};grid-row:${r}">${k === 'sp' ? `<b style="font-size:12px">${n}</b><small style="font-size:9px;font-weight:600;color:var(--mute)">${s}</small>` : `<span class="band"></span>${n}`}${own[i] != null ? `<span class="flag" style="background:${TEAMS[own[i]][1]}"></span>` : ''}</div>`; }).join('');
-  const lmks = Object.entries(LMK_AT).map(([ci, k]) => `<div class="lmk" style="${at(+ci)}"><svg viewBox="0 0 60 62" aria-hidden="true">${LMK[k]}</svg></div>`).join('');
-  const toks = tok.map((ci, t) => { const [c, r] = POS[ci]; const off = [[-12, -10], [12, -10], [-12, 12], [12, 12]][t]; return `<div class="token" id="tk${t}" title="${TEAMS[t][0]} 말" style="left:calc(${(c - .5) / 7 * 100}% + ${off[0]}px);top:calc(${(r - .5) / 6 * 100}% + ${off[1]}px)">${statue(t)}</div>`; }).join('');
-  return `<div class="board3d"><div class="board">${cells}<div class="center"><div class="logo3d">HISTORIA</div></div></div>${lmks}${toks}</div>`;
+  const spots = CELLS.map(([n, k], i) => { const [x, y] = bp(i); return `<div class="spot ${hl === i ? 'hl' : ''}" style="left:${x}%;top:${y}%;--k:${KCOL[k]}">${own[i] != null ? `<i style="background:${TEAMS[own[i]][1]}"></i>` : ''}${n}</div>`; }).join('');
+  const toks = tok.map((ci, t) => `<div class="token" id="tk${t}" title="${TEAMS[t][0]} 말" style="${tokAt(ci, t)}">${statue(t)}</div>`).join('');
+  return `<div class="bmap"><img src="${IMG}board_map.webp" alt="삼국 시대 보드게임판">${spots}${toks}</div>`;
 }
 /* 배경: 기와집 · 성문 · 산성 */
 const giwa = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="28" rx="52" ry="6" fill="rgba(60,45,20,.12)"/><rect x="-42" y="19" width="84" height="7" fill="#cdbfa4"/><rect x="-34" y="-6" width="68" height="25" fill="#f4eddd"/><path d="M-34 -6h68v25h-68z" fill="none" stroke="#8a6b4a" stroke-width="1.5"/>${[-31, -11, 8, 27].map((cx) => `<rect x="${cx}" y="-6" width="4" height="25" fill="#7a5636"/>`).join('')}<rect x="-6" y="2" width="12" height="17" fill="#a98a62"/><path d="M-52 -3 Q-41 -7 -37 -22 L37 -22 Q41 -7 52 -3 Q0 -11 -52 -3Z" fill="#4b5058"/><path d="M-37 -22 L-21 -34 H21 L37 -22Z" fill="#5d636d"/><path d="M-23 -34 H23" stroke="#3a3e45" stroke-width="3" stroke-linecap="round"/></g>`;
@@ -829,7 +835,7 @@ S['B-01'] = {
     <div class="lobby">
       <div class="card a-up d2" style="padding:24px">
         <div class="boxh">우리 팀 <span style="display:flex;align-items:center;gap:8px"><i style="width:14px;height:14px;border-radius:50%;background:${TEAMS[1][1]};display:inline-block"></i>2팀</span><span style="margin-left:auto;display:flex;gap:8px"><span class="lb-st ok">${ic('mic')}팀 마이크 켜짐</span><span class="lb-st">${ic('chat')}팀 채팅</span></span></div>
-        <div class="mem">${['하늘', '별빛', '도윤', '서아', '지호', '민준'].map((n, i) => `<div class="${n === '하늘' ? 'me3' : ''}"><i style="background-image:url(${IMG}${['cut1', 'cut2', 'cut3'][i % 3]}.jpg)"></i>${n}<span class="muted" style="margin-left:auto;font-size:11px">${i + 1}번</span></div>`).join('')}</div>
+        <div class="mem">${['하늘', '별빛', '도윤', '서아', '지호', '민준'].map((n, i) => `<div class="${n === '하늘' ? 'me3' : ''}"><i style="background-image:url(${IMG}${FRAV[n] || ['cut1', 'cut2', 'cut3'][i % 3]}.jpg)"></i>${n}<span class="muted" style="margin-left:auto;font-size:11px">${i + 1}번</span></div>`).join('')}</div>
         <p class="muted" style="font-size:13px;margin-top:12px">주사위는 팀원이 번호 순서대로 돌아가며 굴려요. 오늘 하늘 님은 <b style="color:var(--ink)">3번째</b>예요.</p>
         <div class="boxh" style="margin-top:22px">게임 규칙</div>
         <div class="rules">${[['coin', '팀마다 <b>1,000냥</b>으로 시작해요'], ['help', '주인 없는 땅에 도착하면 <b>퀴즈</b>를 맞혀 땅을 차지해요 (30초)'], ['toll', '다른 팀 땅에 도착하면 <b>통행료</b>를 내요'], ['flag', '판을 한 바퀴 돌 때마다 <b>+200냥</b>'], ['eye', '코인을 모두 잃으면 <b>관전 퀴즈</b> 3개 연속 정답으로 복귀']].map(([i, t]) => `<div><span class="ri">${ic(i)}</span><span>${t}</span></div>`).join('')}</div>
@@ -854,8 +860,8 @@ S['B-02'] = {
       for (let i = 0; i < 8; i++) { d.textContent = 1 + Math.floor(Math.random() * 6); await wait(80); }
       d.textContent = 3; d.classList.remove('roll'); await wait(300);
       let at = 12; const tk = $('#tk1');
-      for (let s = 0; s < 3; s++) { at++; const [c, r] = POS[at]; tk.style.left = `calc(${(c - .5) / 7 * 100}% + 12px)`; tk.style.top = `calc(${(r - .5) / 6 * 100}% - 10px)`; tk.classList.remove('hop'); void tk.offsetWidth; tk.classList.add('hop'); await wait(380); }
-      $$('.cell')[15].classList.add('hl'); await wait(600); location.hash = 'B-03';
+      for (let s = 0; s < 3; s++) { at++; tk.style.cssText = tokAt(at, 1); tk.classList.remove('hop'); void tk.offsetWidth; tk.classList.add('hop'); await wait(380); }
+      $$('.spot')[15].classList.add('hl'); await wait(600); location.hash = 'B-03';
     };
   }
 };
@@ -1014,10 +1020,10 @@ S['C-01'] = {
 };
 
 /* ---------- 게시판 ---------- */
-const FEED_ST = [['av_face', '내 소식', 'me'], ['cut3', '바람', ''], ['cut2', '별빛', ''], ['cut1', '새벽', ''], ['teacher-face', '선생님', 'seen'], ['cut2', '노을', 'seen'], ['cut3', '이슬', 'seen']];
+const FEED_ST = [['av_face', '내 소식', 'me'], ['fr1', '바람', ''], ['fr2', '별빛', ''], ['fr3', '새벽', ''], ['teacher-face', '선생님', 'seen'], ['fr4', '노을', 'seen'], ['fr5', '이슬', 'seen']];
 const FEED = [
   { av: 'av_face', n: '하늘', tag: '#인생네컷', t: '방금 전', imgs: ['cut2', 'cut3'], like: 12, on: true, c: 3, tx: '문무왕이랑 기벌포에서 한 컷! 드디어 6장 다 모았다!' },
-  { av: 'cut3', n: '바람', tag: '#스토리캡처', t: '10분 전', imgs: ['palace'], warn: true, like: 15, c: 6, tx: '이 경고 처음 봄ㅋㅋ 김춘추한테 혼자 싸우자고 했다가 혼남' },
+  { av: 'fr1', n: '바람', tag: '#스토리캡처', t: '10분 전', imgs: ['palace'], warn: true, like: 15, c: 6, tx: '이 경고 처음 봄ㅋㅋ 김춘추한테 혼자 싸우자고 했다가 혼남' },
 ];
 S['P-01'] = {
   html: () => `${header('feed')}<div class="ig">
@@ -1142,7 +1148,7 @@ S['T-02'] = {
     <div style="display:flex;align-items:flex-end;justify-content:space-between" class="a-up"><div><p class="kicker"><i class="live"></i>6차시 실시간 수업 진행 중 · 32분 경과</p><h1 class="h1" style="margin-top:8px">${bud('guide', 'h1b')}학생별 현황</h1></div><div style="display:flex;gap:8px"><button class="btn line sm">지각·미제출만 보기</button><button class="btn sm">학부모 안내 내보내기</button></div></div>
     <div class="card a-up d2" style="padding:18px 20px 8px;margin-top:20px"><div class="boxh">학습자별 진행 · 평가 <small>정답률은 첫 시도 기준 · 학생이 아바타에 정한 이름으로 표시</small></div>
       <table class="tb" style="margin-top:8px"><thead><tr><th>이름</th><th>현재 위치</th><th>전체 진행률</th><th>땅따먹기 정답률</th><th>차시 제출</th><th>자기성찰</th></tr></thead><tbody>
-      ${STU.map(([n, s, pr, r, sub, c, rf]) => `<tr><td><span class="nick">${ph3(STU.findIndex((x) => x[0] === n))}${n}</span></td><td>${s}</td><td><span style="display:inline-flex;align-items:center;gap:8px"><span class="pbar" style="width:90px;display:inline-block"><i style="width:${pr}%"></i></span>${pr}%</span></td><td>${r}</td><td><span class="st ${c}">${sub}</span></td><td><span class="st ${rf === '제출' ? 'g' : rf === '작성 중' ? 'y' : 'n'}">${rf}</span></td></tr>`).join('')}</tbody></table></div>
+      ${STU.map(([n, s, pr, r, sub, c, rf]) => `<tr><td><span class="nick">${ph3n(n, STU.findIndex((x) => x[0] === n))}${n}</span></td><td>${s}</td><td><span style="display:inline-flex;align-items:center;gap:8px"><span class="pbar" style="width:90px;display:inline-block"><i style="width:${pr}%"></i></span>${pr}%</span></td><td>${r}</td><td><span class="st ${c}">${sub}</span></td><td><span class="st ${rf === '제출' ? 'g' : rf === '작성 중' ? 'y' : 'n'}">${rf}</span></td></tr>`).join('')}</tbody></table></div>
     </div>`
 };
 S['T-03'] = {
