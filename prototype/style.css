@@ -1806,3 +1806,6 @@ body[data-screen^="D-"] .tabs button.on{border-color:var(--ink)!important}
 .mycuts i{background-position:center 6%}
 .ig-track>div[style*="cut"]{background-color:#ece9e2;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important}
 .ig-hot i[style*="cut"],.hot div i[style*="cut"]{background-position:center 6%!important}
+
+/* 2026-12 보드게임 팀 프로필 사진 */
+.team img.tphoto{border-style:solid!important;display:block;width:56px;height:56px;object-fit:cover;object-position:center;border:2px solid var(--tc,#999);border-radius:14px;background:#fff;padding:0}
